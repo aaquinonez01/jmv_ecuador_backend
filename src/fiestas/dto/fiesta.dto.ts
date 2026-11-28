@@ -106,6 +106,10 @@ export class UpdateFiestaDto {
   @IsBoolean()
   earlyPhotos?: boolean;
 
+  @IsOptional()
+  @IsBoolean()
+  recapPublic?: boolean;
+
   /** Horario para subir fotos (hora de Ecuador). null = sin horario */
   @IsOptional()
   @ValidateIf((o: UpdateFiestaDto) => o.photoStartHour !== null)

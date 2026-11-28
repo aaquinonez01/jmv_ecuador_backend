@@ -77,6 +77,10 @@ export class Fiesta {
   @Column({ type: 'boolean', default: false })
   earlyPhotos!: boolean;
 
+  /** La página de recuerdo (cómo se vivió la fiesta) ya la ve todo el mundo, no solo los administradores */
+  @Column({ type: 'boolean', default: false })
+  recapPublic!: boolean;
+
   /**
    * Horario (hora de Ecuador) en que cada comunidad sube las fotos del día.
    * Con horario, solo se suben las fotos del día de hoy y dentro de esas horas.

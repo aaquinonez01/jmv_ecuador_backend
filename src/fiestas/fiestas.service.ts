@@ -362,6 +362,7 @@ export class FiestasService {
       subtitle: fiesta.subtitle ?? null,
       intro: fiesta.intro ?? null,
       feastDate: fiesta.feastDate,
+      recapPublic: Boolean(fiesta.recapPublic),
       symbol: this.symbolView(fiesta),
       today,
       participants,
