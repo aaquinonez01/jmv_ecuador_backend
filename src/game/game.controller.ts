@@ -27,6 +27,7 @@ import {
   CrownDto,
   ListQuestionsDto,
   PackQueryDto,
+  DailyAnswerDto,
   PracticeDto,
   UpsertQuestionDto,
 } from './dto/game.dto';
@@ -107,6 +108,21 @@ export class GameController {
   @Auth(...MEMBER)
   resign(@GetUser() user: User, @Param('id', ParseUUIDPipe) id: string) {
     return this.game.resign(user.id!, id);
+  }
+
+  /** Reto del día: la pregunta de hoy (la misma para todos) y si ya la respondí */
+  @Get('daily')
+  @Auth(...MEMBER)
+  daily(@GetUser() user: User) {
+    return this.game.daily(user.id!);
+  }
+
+  @Post('daily/answer')
+  @Auth(...MEMBER)
+  @UseGuards(RealIpThrottlerGuard)
+  @Throttle({ default: { limit: 20, ttl: 60_000 } })
+  dailyAnswer(@GetUser() user: User, @Body() dto: DailyAnswerDto) {
+    return this.game.answerDaily(user.id!, dto.index);
   }
 
   /** Resultado de la práctica sin conexión (se envía al volver la señal) */

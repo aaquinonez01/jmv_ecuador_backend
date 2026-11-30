@@ -21,6 +21,21 @@ import {
 } from './game.constants';
 import { AnswerDto, CreateMatchDto } from './dto/game.dto';
 
+/**
+ * Filas de una consulta con RETURNING: según la sentencia, TypeORM (postgres)
+ * devuelve las filas o [filas, cantidad]. Normaliza a las filas.
+ */
+function returned<T = unknown>(res: unknown): T[] {
+  if (
+    Array.isArray(res) &&
+    res.length === 2 &&
+    Array.isArray(res[0]) &&
+    typeof res[1] === 'number'
+  )
+    return res[0] as T[];
+  return Array.isArray(res) ? (res as T[]) : [];
+}
+
 export interface MatchRow {
   id: string;
   playerAId: string;
@@ -808,6 +823,109 @@ export class GameService {
   }
 
   /** Práctica sin conexión: solo da estrellas (no Puntos JMV), con tope diario */
+  // ── Reto del día ────────────────────────────────────────────────────────
+
+  /**
+   * La pregunta de hoy (hora de Ecuador), la misma para todos. Se elige al primer pedido
+   * del día: la que lleva más tiempo sin salir, para no repetir hasta agotar el banco.
+   * La respuesta correcta solo se entrega a quien ya respondió.
+   */
+  async daily(me: string) {
+    const [{ day }]: { day: string }[] = await this.dataSource.query(
+      `SELECT to_char((now() AT TIME ZONE 'America/Guayaquil')::date, 'YYYY-MM-DD') AS day`,
+    );
+    await this.dataSource.query(
+      `INSERT INTO daily_challenges ("day", "questionId")
+       SELECT $1::date, q.id
+         FROM game_questions q
+         LEFT JOIN (SELECT "questionId", MAX("day") AS last FROM daily_challenges GROUP BY "questionId") u
+                ON u."questionId" = q.id
+        WHERE q.status = 'approved' AND q.deleted = false
+        ORDER BY u.last ASC NULLS FIRST, random()
+        LIMIT 1
+       ON CONFLICT ("day") DO NOTHING`,
+      [day],
+    );
+    const [row]: {
+      id: string;
+      category: string;
+      prompt: string;
+      options: string[];
+      correctIndex: number;
+      explanation: string | null;
+      pickedIndex: number | null;
+      correct: boolean | null;
+      points: number | null;
+    }[] = await this.dataSource.query(
+      `SELECT q.id, q.category, q.prompt, q.options, q."correctIndex", q.explanation,
+              a."pickedIndex", a.correct, a.points
+         FROM daily_challenges c
+         JOIN game_questions q ON q.id = c."questionId"
+         LEFT JOIN daily_challenge_answers a ON a."day" = c."day" AND a."userId" = $2
+        WHERE c."day" = $1::date`,
+      [day, me],
+    );
+    if (!row)
+      throw new NotFoundException('Todavía no hay preguntas para el reto.');
+    const rules = await this.points.ruleValues();
+    return {
+      day,
+      /** Puntos que da acertar */
+      points: rules.reto_diario ?? 5,
+      question: {
+        id: row.id,
+        category: row.category,
+        prompt: row.prompt,
+        options: row.options,
+      },
+      answered:
+        row.pickedIndex === null
+          ? null
+          : {
+              pickedIndex: row.pickedIndex,
+              correctIndex: row.correctIndex,
+              correct: Boolean(row.correct),
+              explanation: row.explanation,
+              points: row.points ?? 0,
+            },
+      /** Solo para calificar aquí; no sale en la respuesta de daily() */
+      correctIndex: row.correctIndex,
+    };
+  }
+
+  /** Responde el reto de hoy (una sola vez). Acertar da puntos. */
+  async answerDaily(me: string, index: number) {
+    const { correctIndex, ...today } = await this.daily(me);
+    if (today.answered) return today;
+    if (index >= today.question.options.length)
+      throw new BadRequestException('Esa opción no existe.');
+    const correct = index === correctIndex;
+    const inserted = returned<{ id: string }>(
+      await this.dataSource.query(
+        `INSERT INTO daily_challenge_answers ("day", "userId", "pickedIndex", "correct")
+         VALUES ($1::date, $2, $3, $4)
+         ON CONFLICT ("userId", "day") DO NOTHING RETURNING id`,
+        [today.day, me, index, correct],
+      ),
+    );
+    if (inserted.length > 0 && correct && today.points > 0) {
+      const granted = await this.points.award({
+        userId: me,
+        amount: today.points,
+        reason: 'reto',
+        description: 'Reto del día',
+        refId: inserted[0].id,
+      });
+      await this.dataSource.query(
+        `UPDATE daily_challenge_answers SET points = $2 WHERE id = $1`,
+        [inserted[0].id, granted],
+      );
+    }
+    const { correctIndex: _omit, ...fresh } = await this.daily(me);
+    void _omit;
+    return fresh;
+  }
+
   async practice(me: string, correct: number, total: number) {
     if (correct > total)
       throw new BadRequestException('Datos de práctica no válidos');

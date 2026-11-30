@@ -44,6 +44,14 @@ export class AnswerDto {
   index?: number | null;
 }
 
+/** Reto del día: la opción elegida */
+export class DailyAnswerDto {
+  @IsInt()
+  @Min(0)
+  @Max(5)
+  index!: number;
+}
+
 export class PracticeDto {
   @IsInt()
   @Min(0)
