@@ -486,6 +486,8 @@ export class FormationService {
       word: dto.word.trim(),
       reference: dto.reference.trim(),
       prayer: clean(dto.prayer),
+      step: clean(dto.step),
+      stepSource: clean(dto.stepSource),
       displayOrder: dto.displayOrder ?? 0,
       published: dto.published ?? true,
     };

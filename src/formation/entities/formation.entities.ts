@@ -393,6 +393,14 @@ export class Mood {
   @Column({ type: 'text', nullable: true })
   prayer?: string | null;
 
+  /** «Un paso para hoy»: una sola cosa concreta que puede hacer (opcional) */
+  @Column({ type: 'text', nullable: true })
+  step?: string | null;
+
+  /** En qué se apoya ese paso: la cita y su referencia (opcional) */
+  @Column({ type: 'text', nullable: true })
+  stepSource?: string | null;
+
   @Column({ type: 'int', default: 0 })
   displayOrder: number;
 

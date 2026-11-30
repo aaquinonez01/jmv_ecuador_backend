@@ -406,6 +406,16 @@ export class UpsertMoodDto {
   prayer?: string;
 
   @IsOptional()
+  @IsString()
+  @MaxLength(400)
+  step?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(400)
+  stepSource?: string;
+
+  @IsOptional()
   @IsInt()
   @Min(0)
   @Max(9999)
