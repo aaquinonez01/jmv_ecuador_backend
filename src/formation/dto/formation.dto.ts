@@ -157,6 +157,14 @@ export class UpsertTrainingDto {
   @Type(() => MaterialDto)
   materials: MaterialDto[];
 
+  /** Temas de formación que desarrolla (slugs) */
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(12)
+  @IsString({ each: true })
+  @MaxLength(60, { each: true })
+  themes?: string[];
+
   @IsOptional()
   @IsBoolean()
   published?: boolean;

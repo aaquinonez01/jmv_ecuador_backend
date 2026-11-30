@@ -241,6 +241,7 @@ export class FormationService {
       speaker: clean(dto.speaker),
       startsAt: new Date(dto.startsAt),
       description: clean(dto.description),
+      themes: [...new Set((dto.themes ?? []).map((t) => t.trim()).filter(Boolean))],
       meetingUrl: clean(dto.meetingUrl),
       recordingUrl: clean(dto.recordingUrl),
       materials,

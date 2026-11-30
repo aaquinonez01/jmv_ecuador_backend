@@ -125,6 +125,10 @@ export class NationalTraining {
   @Column({ type: 'jsonb', default: () => "'[]'" })
   materials: TrainingMaterial[];
 
+  /** Temas de formación que desarrolla (slugs): la une con «Quiero profundizar en…» */
+  @Column({ type: 'text', array: true, default: () => "'{}'" })
+  themes: string[];
+
   @Column({ type: 'bool', default: false })
   published: boolean;
 
