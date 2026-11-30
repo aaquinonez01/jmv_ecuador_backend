@@ -831,6 +831,13 @@ export class GameService {
    * La respuesta correcta solo se entrega a quien ya respondió.
    */
   async daily(me: string) {
+    const { correctIndex, ...publico } = await this.dailyFull(me);
+    void correctIndex;
+    return publico;
+  }
+
+  /** Lo mismo que daily(), más la respuesta correcta para poder calificar */
+  private async dailyFull(me: string) {
     const [{ day }]: { day: string }[] = await this.dataSource.query(
       `SELECT to_char((now() AT TIME ZONE 'America/Guayaquil')::date, 'YYYY-MM-DD') AS day`,
     );
@@ -888,14 +895,14 @@ export class GameService {
               explanation: row.explanation,
               points: row.points ?? 0,
             },
-      /** Solo para calificar aquí; no sale en la respuesta de daily() */
+      /** Solo para calificar: daily() la quita antes de responder */
       correctIndex: row.correctIndex,
     };
   }
 
   /** Responde el reto de hoy (una sola vez). Acertar da puntos. */
   async answerDaily(me: string, index: number) {
-    const { correctIndex, ...today } = await this.daily(me);
+    const { correctIndex, ...today } = await this.dailyFull(me);
     if (today.answered) return today;
     if (index >= today.question.options.length)
       throw new BadRequestException('Esa opción no existe.');
@@ -921,9 +928,7 @@ export class GameService {
         [inserted[0].id, granted],
       );
     }
-    const { correctIndex: _omit, ...fresh } = await this.daily(me);
-    void _omit;
-    return fresh;
+    return this.daily(me);
   }
 
   async practice(me: string, correct: number, total: number) {
