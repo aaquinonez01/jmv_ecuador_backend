@@ -1,343 +1,407 @@
--- Novena de Navidad 2026: «Novena de Navidad: arma tu pesebre». Del 16 al 24 de diciembre y la Navidad el 25.
+-- Novena de Navidad 2026: «Novena de Navidad: Dios se hizo humano». Del 16 al 24 de diciembre y la Navidad el 25.
 -- Cada día se gana una figura del pesebre (capas SVG en jmv_ecuador_web/public/fiestas/navidad).
 -- Idempotente. La fiesta queda OCULTA: se publica desde el admin (Fiestas → General).
 
 INSERT INTO "fiestas" ("id", "slug", "title", "subtitle", "feastDate", "intro", "dailyPrayers", "published",
   "symbolKind", "symbolName", "symbolImage", "pieceWord", "piecesWord", "sequential", "openAll") VALUES
-  ('c0a5e5a0-2026-4000-8000-0000000000aa', 'navidad-2026', 'Novena de Navidad: arma tu pesebre', 'Del 16 al 24 de diciembre · y la Navidad el 25', '2026-12-25',
-   'Faltan nueve días para Navidad y queremos vivirlos de verdad. Esta novena es para ti: cada día lees una reflexión corta, rezas, respondes unas preguntas y eliges un propósito para servir como vicentino. Y cada día ganas una figura para armar tu pesebre: el establo, la estrella, los pastores, José, María… hasta que el 25 llegue el Niño Jesús. Vívela solo, en familia o con tu grupo JMV. Prepara el corazón como María: con silencio, con fe y con ganas de amar a quienes más lo necesitan.', 'Dios Padre bueno, que tanto amaste al mundo
-que nos diste a tu Hijo hecho niño y pobre:
-aquí estamos, con lo que somos y con lo que traemos.
-Jesús, que naciste en un establo,
-haz de nuestro corazón un lugar sencillo donde quieras quedarte.
-Espíritu Santo, enciende en nosotros la luz de la estrella
-para no perder el camino que lleva a Belén.
-Danos ojos para verte en los pobres,
-manos para servir y voz para anunciar tu alegría.
-Que en nuestras familias haya paz, perdón y pan compartido.
-María, Madre que esperaste en silencio,
-enséñanos a preparar la Navidad como tú.
-Oh María sin pecado concebida, ruega por nosotros que recurrimos a ti.
-Amén.', false,
+  ('c0a5e5a0-2026-4000-8000-0000000000aa', 'navidad-2026', 'Novena de Navidad: Dios se hizo humano', 'Arma tu pesebre · del 16 al 24 de diciembre y la Navidad el 25', '2026-12-25',
+   'Cada año el pesebre nos devuelve al corazón de la fe: el Hijo de Dios se hizo humano y vino a vivir entre nosotros. Esta novena vicentina, «Dios se hizo humano», nos hace una pregunta: si Dios quiso compartir nuestra humanidad, ¿cómo estamos cuidando la humanidad de quienes viven a nuestro lado? Cada día encontrarás un signo, la Palabra, una luz del papa León XIV y una acción concreta, porque esta Navidad se hace misión. Y cada día ganas una figura para armar tu pesebre. Vívela por tu cuenta, en familia o con tu grupo JMV.', 'En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.
+
+Benignísimo Dios de infinita caridad, que tanto amaste a los hombres, que les diste en tu Hijo la mejor prenda de tu amor, para que, hecho hombre en las entrañas de una Virgen, naciera en un pesebre para nuestra salvación y remedio.
+
+Yo, en nombre de todos los mortales, te doy infinitas gracias por tan soberano beneficio.
+
+En retorno de él te ofrezco la pobreza, humildad y demás virtudes de tu Hijo humanado, suplicándote por sus divinos méritos, por las incomodidades con que nació y por las tiernas lágrimas que derramó en el pesebre, que dispongas nuestros corazones con humildad profunda, con amor encendido y con total desprendimiento de todo lo terreno, para que Jesús recién nacido tenga en ellos su cuna y more eternamente. Amén.
+
+Se reza tres veces el Gloria al Padre.
+
+Gloria al Padre, y al Hijo, y al Espíritu Santo. Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.
+
+Invocación del itinerario
+
+Ven, Señor Jesús, y enséñanos a amar nuestra humanidad a la luz de tu Evangelio.
+
+Al terminar
+
+A la Santísima Virgen
+
+Soberana María, que por tus grandes virtudes y especialmente por tu humildad, mereciste que todo un Dios te escogiera por madre suya, te suplico que tú misma prepares y dispongas mi alma y la de todos los que en este tiempo hagan esta novena, para el nacimiento espiritual de tu adorado Hijo.
+
+¡Oh dulcísima Madre!, comunícame algo del profundo recogimiento y divina ternura con que lo aguardaste, para que nos hagas menos indignos de verlo, amarlo y adorarlo por toda la eternidad. Amén.
+
+Se reza tres veces el Avemaría.
+
+A san José
+
+¡Oh santísimo José, esposo de María y padre adoptivo de Jesús! Infinitas gracias doy a Dios porque te escogió para tan soberanos ministerios y te adornó con todos los dones proporcionados a tan excelente grandeza.
+
+Te ruego, por el amor que tuviste al Divino Niño, que me enciendas en fervorosos deseos de verlo y recibirlo sacramentalmente, mientras en su divina esencia lo veo y lo gozo en el cielo. Amén.
+
+Se reza un Padrenuestro, un Avemaría y un Gloria.
+
+Estribillo de los gozos
+
+Dulce Jesús mío, mi Niño adorado, ¡ven a nuestras almas! ¡Ven, no tardes tanto!', false,
    'layers', 'pesebre', '/fiestas/navidad/0-base.svg', 'figura', 'figuras', false, false)
 ON CONFLICT ("id") DO NOTHING;
 
 INSERT INTO "fiesta_days" ("id", "fiestaId", "dayNumber", "date", "label", "title", "piece", "pieceName", "layerImage",
   "theme", "prayer", "purpose", "source", "questions", "published") VALUES (
-  'c0a5e5a0-2026-4000-8000-000000000201', 'c0a5e5a0-2026-4000-8000-0000000000aa', 1, '2026-12-16', 'Día 1', 'Dios eligió un establo (y quiere tu corazón)', 'capa-1-establo', 'El establo',
+  'c0a5e5a0-2026-4000-8000-000000000201', 'c0a5e5a0-2026-4000-8000-0000000000aa', 1, '2026-12-16', 'Día 1 · Ser humanos', 'Dios no tuvo miedo de hacerse humano', 'capa-1-establo', 'El establo',
   '/fiestas/navidad/1-establo.svg',
-  'Imagínate que tienes que recibir a la persona más importante del mundo. Limpias, decoras, preparas lo mejor. Pues Dios, cuando vino, no eligió un palacio: eligió un establo. Un lugar pobre, con olor a animales, donde nadie quería quedarse.
+  '¿Cuánto vales? Si tu respuesta depende de tus notas, de tus likes o de lo que produces, hoy Belén te trae una noticia: el Niño del pesebre no tuvo que ganar nada para ser amado. Y tú tampoco.
 
-Empieza la novena
+El signo de hoy
 
-Desde hoy y hasta el 24 vamos a vivir nueve días preparando el corazón como María, que esperó a Jesús con fe y en silencio. En Ecuador la novena es cosa de familia: nos reunimos alrededor del nacimiento, rezamos juntos, cantamos villancicos con panderetas y no faltan los aguinaldos para los más pequeños. Esta vez, además, cada día vas a ganar una figura para armar tu propio pesebre. Hoy empezamos por la base: el establo.
+Pon un pesebre vacío en el centro y deja espacio: en estos nueve días se irá llenando de signos y, sobre todo, de rostros. Hoy ganas el establo, la casa pobre donde empieza todo.
 
-¿Por qué un establo?
+La Palabra de hoy
 
-San Lucas cuenta que María dio a luz a su hijo, lo envolvió en pañales y lo acostó en un pesebre, porque no había lugar para ellos en la posada (Lc 2,7). Dios no se impuso: entró por la puerta de atrás, por donde entran los pobres. Por eso san Vicente de Paúl decía: «Los pobres son nuestros amos y señores». Quien busca a Jesús lo encuentra donde está lo pequeño.
+San Pablo nos pide tener «los mismos sentimientos que Cristo» (Flp 2,5) y explica cuáles: siendo Dios, Jesús no se aferró a su grandeza; se hizo servidor, uno más entre nosotros, y se humilló hasta la muerte en la cruz. Por eso el Padre lo exaltó (Flp 2,6-11). El pesebre y la cruz son parte de la misma historia de amor: Dios entra en nuestra vida sin dejar de ser Dios.
 
-Tu corazón también puede parecer un establo: desordenado, con cosas que no te gustan. A Jesús no le asusta. Solo te pide que le hagas un lugar.
+Lo que nos dice el Papa León XIV
 
-Frase para guardar en el corazón: No había lugar para ellos en la posada (Lc 2,7). Que en mi corazón sí lo haya.
+En su encíclica Magnifica Humanitas, el Papa nos recuerda que la dignidad no depende de los logros. En la humanidad de Cristo, «pobre y vulnerable», descubrimos que Dios no desprecia nuestra fragilidad (Magnifica Humanitas 231).
+
+Como vicentinos
+
+Piensa en tu casa estas fiestas: alguien que perdió el trabajo, alguien enfermo, alguien que siente que su vida no salió como esperaba. Sin darnos cuenta, valoramos más al que trae plata, saca buenas notas o tiene éxito. Belén desarma esa escala. San Vicente encontró a Cristo donde otros solo veían miseria: no negaba los problemas, pero no reducía a nadie a lo que le faltaba. Antes de preguntar qué necesita alguien, conoce su nombre, su historia y sus talentos.
+
+Frase para guardar en el corazón: El Niño no tiene nada que demostrar para ser amado.
+
+¿A quién has medido últimamente por lo que rinde y no por lo que es?
 
 [[mas]]
-¿Sabías que la novena que rezan muchas familias de Ecuador y Colombia nació en el siglo XVIII de la pluma de un fraile franciscano quiteño, fray Fernando de Jesús Larrea? Dinámica: cada uno escribe en un papel una cosa que hoy «ocupa la posada» de su corazón (el rencor, la prisa, el celular, el orgullo) y lo deja al pie del pesebre del grupo, como ofrenda para soltarla durante estos nueve días.',
-  'Jesús, tú elegiste un establo para nacer.
-No buscaste lujo ni aplausos: buscaste un lugar abierto.
-Hoy te abro mi corazón tal como está,
-con su desorden, sus heridas y sus ganas de amar.
-Entra y quédate en mi casa, en mi familia, en mi grupo.
-Enséñame a encontrarte en los lugares pobres
-y en las personas que nadie quiere recibir.
-Amén.',
-  'Ordena y limpia, sin que nadie te lo pida, el rincón de tu casa donde se rezará la novena o estará el nacimiento, y ofrécelo a Jesús como tu establo.', 'Lucas 2,1-7',
-  '[{"id":"n01q1","prompt":"Según el Evangelio de Lucas, ¿por qué María acostó a Jesús en un pesebre?","options":["Porque así nacían los reyes de Israel","Porque no había lugar para ellos en la posada","Porque los pastores se lo pidieron","Porque José era el dueño del establo"],"correctIndex":1,"explanation":"Lucas 2,7 dice que no había lugar para ellos en la posada. Dios entra en la historia por la puerta de los pobres: no exige un palacio, se conforma con el lugar que le hacemos."},{"id":"n01q2","type":"truefalse","prompt":"Una novena es un tiempo de oración de nueve días; la novena de Navidad se reza del 16 al 24 de diciembre.","options":["Verdadero","Falso"],"correctIndex":0,"explanation":"Verdadero. «Novena» viene del latín novem, nueve. A menudo se la relaciona con los días en que María y los apóstoles perseveraron juntos en oración esperando al Espíritu Santo (Hch 1,14). La de Navidad nos prepara para la Nochebuena."},{"id":"n01q3","prompt":"¿Qué frase de san Vicente de Paúl nos recuerda que Jesús quiso estar con los pobres?","options":["«Ora y trabaja»","«Todo por amor, nada por la fuerza»","«Los pobres son nuestros amos y señores»"],"correctIndex":2,"explanation":"San Vicente de Paúl enseñó a ver a los pobres como «nuestros amos y señores», porque en ellos está Cristo. «Ora y trabaja» es el lema benedictino, y «Todo por amor, nada por la fuerza» se atribuye a san Francisco de Sales."}]'::jsonb, true)
+
+Dinámica para jóvenes: Más allá de las etiquetas. En equipos, tomen situaciones inventadas (alguien sin empleo, un estudiante con dificultades, un vecino recién llegado) y escriban cómo suele ser juzgada cada persona y qué cambiaría si conocieran su historia. Luego representen una entrevista de bienvenida que pregunte por sus sueños y capacidades, sin usar nombres reales. Cada equipo convierte una etiqueta en una acción de reconocimiento.
+
+Para compartir en grupo: ¿En qué situaciones confundimos el valor de una persona con su rendimiento? ¿Quiénes no tienen voz en nuestras reuniones y cómo podemos incluirlos?',
+  'Jesús, Hijo eterno del Padre, que quisiste compartir nuestra humanidad, danos una mirada limpia para reconocer tu presencia en los pequeños. Que no midamos a nadie por su utilidad y que, movidos por tu gracia, aprendamos a servir con humildad. Amén.',
+  'Reconoce hoy, en voz alta y con detalle, un talento concreto de alguien que suele quedar al margen (en tu casa, tu curso o tu grupo JMV), sin compararlo con nadie.', 'Filipenses 2,5-11 · Novena «Dios se hizo humano», Corazón de Paúl',
+  '[{"id":"n01q1","prompt":"Según el texto de hoy, ¿por qué el signo del primer día es un pesebre vacío?","options":["Para recordar que en Belén no hubo lugar para la Sagrada Familia","Porque al Niño solo se le coloca el día de Navidad","Porque en estos nueve días se irá llenando de signos y, sobre todo, de rostros","Para expresar que Dios todavía no ha llegado a nuestra vida"],"correctIndex":2,"explanation":"El texto pide dejar espacio libre en el pesebre: en estos días se irá llenando de signos y, sobre todo, de rostros."},{"id":"n01q2","type":"truefalse","prompt":"Según la reflexión de hoy, san Vicente encontró a Cristo donde otros solo veían miseria y, para no reducir a nadie a sus carencias, negaba los problemas de los pobres.","options":["Verdadero","Falso"],"correctIndex":1,"explanation":"Falso. El texto dice que san Vicente no negaba los problemas, pero no reducía a nadie a lo que le faltaba."},{"id":"n01q3","prompt":"Según lo leído hoy, al llegar a una familia que necesita ayuda, ¿qué haría primero un vicentino?","options":["Hacer una lista de lo que le falta para conseguirlo cuanto antes","Conocer sus nombres, su historia y sus talentos","Averiguar qué ayudas recibió antes para no repetirlas","Explicarle por qué Belén da sentido a su pobreza"],"correctIndex":1,"explanation":"La reflexión dice: antes de preguntar qué necesita alguien, conoce su nombre, su historia y sus talentos. Belén desarma la escala que solo mide carencias o éxitos."}]'::jsonb, true)
 ON CONFLICT ("id") DO NOTHING;
 
 INSERT INTO "fiesta_days" ("id", "fiestaId", "dayNumber", "date", "label", "title", "piece", "pieceName", "layerImage",
   "theme", "prayer", "purpose", "source", "questions", "published") VALUES (
-  'c0a5e5a0-2026-4000-8000-000000000202', 'c0a5e5a0-2026-4000-8000-0000000000aa', 2, '2026-12-17', 'Día 2', 'Una estrella para no perder el camino', 'capa-2-estrella', 'La estrella',
-  '/fiestas/navidad/2-estrella.svg',
-  '¿Cuántas veces al día abres el GPS o le preguntas al celular cómo llegar a algún lado? Hace dos mil años, unos sabios de Oriente no tenían mapas en el teléfono: tenían una estrella. Y la siguieron hasta encontrar a un Niño.
-
-La estrella de los Magos
-
-San Mateo cuenta que unos magos llegaron a Jerusalén preguntando dónde estaba el rey de los judíos que acababa de nacer: «Hemos visto su estrella en el Oriente y venimos a adorarlo» (Mt 2,2). La estrella iba delante de ellos hasta detenerse sobre el lugar donde estaba el Niño, y al verla se llenaron de una inmensa alegría (Mt 2,9-10). Siglos antes, un profeta ya había anunciado que una estrella saldría de Jacob (Nm 24,17).
-
-Oh Sabiduría
-
-Desde hoy la Iglesia reza las antífonas «Oh»: siete invocaciones a Jesús, una por día, hasta el 23. La de hoy lo llama Sabiduría que salió de la boca del Altísimo y que lo ordena todo con firmeza y suavidad, y le pide que venga a mostrarnos el camino. Jesús es esa luz que orienta: no te quita la libertad, te muestra por dónde ir.
-
-También tú puedes ser estrella para otros. San Vicente y santa Luisa de Marillac encendieron una luz que todavía guía a miles de personas hacia los pobres. Una palabra de ánimo, un mensaje a tiempo o un ejemplo coherente pueden llevar a alguien hasta Jesús.
-
-Frase para guardar en el corazón: «Hemos visto su estrella y venimos a adorarlo» (Mt 2,2).
-
-[[mas]]
-Dato: las antífonas «Oh» se cantan en las Vísperas del 17 al 23 de diciembre, antes del Magníficat. Si se toman sus títulos en latín desde el último hasta el primero (Emmanuel, Rex, Oriens, Clavis, Radix, Adonai, Sapientia), las iniciales forman ERO CRAS: «mañana estaré». Dinámica: cada uno piensa en una persona que fue «estrella» en su camino de fe y le escribe hoy un mensaje para darle las gracias.',
-  'Jesús, Sabiduría de Dios,
-tú conoces el camino aunque yo me pierda.
-Cuando todo se vea oscuro, sé mi estrella.
-Que no me distraigan tantas luces que se apagan rápido.
-Hazme luz para mis amigos y mi familia,
-y llévame, como a los Magos, hasta donde estás.
-Amén.',
-  'Envía hoy un mensaje de ánimo a alguien que esté pasando un momento difícil, o de gratitud a quien haya sido «estrella» en tu camino de fe.', 'Mateo 2,1-11 · Números 24,17',
-  '[{"id":"n02q1","type":"truefalse","prompt":"Según el Evangelio de Mateo, la estrella iba delante de los Magos y se detuvo sobre el lugar donde estaba el Niño.","options":["Verdadero","Falso"],"correctIndex":0,"explanation":"Verdadero. Mateo 2,9-10 cuenta que la estrella los precedía hasta detenerse sobre el lugar donde estaba el Niño, y que al verla se llenaron de inmensa alegría. Dios guía a quien lo busca con sinceridad."},{"id":"n02q2","prompt":"Las antífonas «Oh» se rezan en Vísperas del 17 al 23 de diciembre. ¿Con qué título llama a Jesús la del 17?","options":["Oh Emmanuel","Oh Llave de David","Oh Sabiduría","Oh Sol naciente"],"correctIndex":2,"explanation":"La primera antífona, la del 17 de diciembre, es «Oh Sabiduría». Le pide a Jesús, la Sabiduría del Padre, que venga a mostrarnos el camino. La última, la del 23, es «Oh Emmanuel»."},{"id":"n02q3","prompt":"Si se leen los títulos latinos de las antífonas «Oh» desde la última hasta la primera, sus iniciales forman una frase. ¿Cuál?","options":["LUX MUNDI: «luz del mundo»","ERO CRAS: «mañana estaré»","AVE MARIA: «Dios te salve, María»"],"correctIndex":1,"explanation":"Emmanuel, Rex, Oriens, Clavis, Radix, Adonai, Sapientia: E-R-O C-R-A-S, «mañana estaré». Una lectura tradicional que suena como la respuesta de Jesús a nuestro «¡ven!» a las puertas de la Navidad."}]'::jsonb, true)
-ON CONFLICT ("id") DO NOTHING;
-
-INSERT INTO "fiesta_days" ("id", "fiestaId", "dayNumber", "date", "label", "title", "piece", "pieceName", "layerImage",
-  "theme", "prayer", "purpose", "source", "questions", "published") VALUES (
-  'c0a5e5a0-2026-4000-8000-000000000203', 'c0a5e5a0-2026-4000-8000-0000000000aa', 3, '2026-12-18', 'Día 3', 'El Pan de vida, en un comedero', 'capa-3-pesebre', 'El pesebre',
-  '/fiestas/navidad/3-pesebre.svg',
-  '¿Sabes qué es exactamente un pesebre? No es la escena completa que armamos en diciembre: es el comedero donde comen los animales. Ahí, en el cajón del pasto, María acostó al Hijo de Dios.
-
-Una señal rara
-
-El ángel les dio a los pastores una señal: encontrarían a un niño envuelto en pañales y acostado en un pesebre (Lc 2,12). ¡Qué señal tan poco espectacular! Y sin embargo dice muchísimo. Jesús nace en Belén, que en hebreo significa «casa del pan», y lo colocan donde se come. Años después dirá: «Yo soy el pan de vida» (Jn 6,35). Desde el principio, Jesús se entrega para alimentarnos. Por eso cada Eucaristía tiene algo de Navidad: el mismo Señor se hace pequeño en el pan.
-
-Oh Adonai
-
-La antífona de hoy llama a Jesús Adonai, Señor, el que se apareció a Moisés en la zarza ardiente y le dio la ley en el Sinaí, y le pide que venga a liberarnos con el poder de su brazo. El Dios del fuego y del monte ahora cabe en un comedero. Su fuerza es la ternura.
-
-Esto nos toca de cerca a los vicentinos: si Jesús se hizo pan, quien lo recibe aprende a compartir el pan. San Vicente lo dijo sin rodeos: «Amemos a Dios, hermanos míos, amemos a Dios, pero que sea a costa de nuestros brazos y con el sudor de nuestra frente».
-
-Frase para guardar en el corazón: «Yo soy el pan de vida» (Jn 6,35).
-
-[[mas]]
-Dato: la palabra pesebre viene del latín praesepe, el lugar cercado donde come y se guarda el ganado. Dinámica: compartan un pan entre todos, partiéndolo con las manos. Cuando cada uno reciba su pedazo, diga el nombre de alguien que necesita ser «alimentado» esta Navidad con tiempo, compañía o ayuda, y comprométanse a hacer algo por esa persona.',
-  'Jesús, Pan de vida,
-naciste en un comedero para decirme que quieres alimentarme.
-Tengo hambre de sentido, de cariño y de paz:
-llena tú ese vacío que nada más llena.
-Que cuando te reciba en la Eucaristía
-salga con ganas de compartir mi pan, mi tiempo y mi alegría.
-Amén.',
-  'Ayuda hoy a preparar o servir la comida en tu casa, y comparte algo de lo tuyo (tu refrigerio, un dulce, tu tiempo en la mesa) con alguien que lo necesite.', 'Lucas 2,6-12 · Juan 6,35 · Éxodo 3,1-6',
-  '[{"id":"n03q1","prompt":"¿Qué era originalmente un pesebre?","options":["El comedero donde comen los animales","Una cuna de madera para recién nacidos","Una habitación de la posada","Un adorno navideño de origen europeo"],"correctIndex":0,"explanation":"El pesebre es el comedero del ganado. Que Jesús fuera acostado allí es una señal: el que se llamará «pan de vida» se ofrece desde el principio como alimento para el mundo."},{"id":"n03q2","type":"truefalse","prompt":"La antífona «Oh Adonai» recuerda a Dios que se apareció a Abraham en la torre de Babel.","options":["Verdadero","Falso"],"correctIndex":1,"explanation":"Falso. «Oh Adonai» recuerda al Señor que se apareció a Moisés en la zarza ardiente y le dio la ley en el Sinaí (Éx 3). Adonai significa «Señor» y era la forma respetuosa con la que Israel nombraba a Dios."},{"id":"n03q3","prompt":"¿Qué significa en hebreo el nombre de Belén, la ciudad donde nació Jesús?","options":["Ciudad de los reyes","Lugar de paz","Monte santo","Casa del pan"],"correctIndex":3,"explanation":"Belén (Bet-léhem) significa «casa del pan». No es casualidad: allí nace Jesús, que se dará como Pan de vida en la Eucaristía (Jn 6,35)."}]'::jsonb, true)
-ON CONFLICT ("id") DO NOTHING;
-
-INSERT INTO "fiesta_days" ("id", "fiestaId", "dayNumber", "date", "label", "title", "piece", "pieceName", "layerImage",
-  "theme", "prayer", "purpose", "source", "questions", "published") VALUES (
-  'c0a5e5a0-2026-4000-8000-000000000204', 'c0a5e5a0-2026-4000-8000-0000000000aa', 4, '2026-12-19', 'Día 4', 'El buey y el burro: los que sí reconocen', 'capa-4-buey-burro', 'El buey y el burro',
-  '/fiestas/navidad/4-buey-burro.svg',
-  'Pregunta trampa: ¿en qué versículo del Evangelio aparecen el buey y el burro junto a Jesús? Respuesta: en ninguno. Los evangelios no los mencionan. Y aun así casi no hay pesebre sin ellos. ¿Por qué?
-
-Un versículo de Isaías
-
-La tradición los tomó de una frase del profeta Isaías: el buey conoce a su dueño y el asno el pesebre de su amo, pero Israel no conoce, mi pueblo no comprende (Is 1,3). Los cristianos vieron ahí una imagen: dos animales sencillos reconocen el pesebre de su Señor, mientras muchos «importantes» no se dan cuenta de quién ha nacido. San Francisco de Asís, en Greccio, en la Navidad de 1223, preparó un pesebre con un buey y un burro de verdad para que la gente sintiera la pobreza de Belén. Desde entonces se quedaron en nuestros nacimientos.
-
-Oh Raíz de Jesé
-
-La antífona de hoy llama a Jesús Raíz de Jesé: el retoño que brota del tronco de la familia de David cuando parecía seco (Is 11,1). Ante él, dice, los reyes guardan silencio. Dios hace crecer vida donde nadie la esperaba.
-
-El buey y el burro son animales de trabajo, humildes, que nadie admira. Y te preguntan: ¿reconoces a Jesús cuando está cerca? A veces lo tiene más claro la señora que vende en la esquina que alguien que sabe mucho de religión. Ser sencillo no es ser menos: es ver mejor.
-
-Frase para guardar en el corazón: El buey conoce a su dueño y el asno el pesebre de su amo (Is 1,3).
-
-[[mas]]
-Dato: el pesebre de Greccio, organizado por san Francisco en 1223, es considerado el origen de la costumbre de representar el nacimiento; lo narra su biógrafo Tomás de Celano. Dinámica: recuerden a personas sencillas (un abuelo, una vecina, el señor de la tienda) que les enseñaron algo de Dios sin muchas palabras. Compartan una de esas historias y den gracias por ellas en la oración final.',
-  'Señor Jesús, Raíz de Jesé,
-tú haces brotar vida en lo que parece seco.
-Dame un corazón sencillo, como el del buey y el burro,
-que sepa reconocerte sin hacer tanto ruido.
-Quítame el orgullo de creer que ya lo sé todo.
-Que aprenda de los humildes y trabaje con alegría
-sin buscar que me aplaudan.
-Amén.',
-  'Haz hoy en casa un trabajo humilde que normalmente esquivas (lavar los platos, sacar la basura, limpiar el baño) sin quejarte y sin anunciarlo.', 'Isaías 1,3 · Isaías 11,1-2.10 · Lucas 2,7',
-  '[{"id":"n04q1","type":"truefalse","prompt":"El Evangelio de Lucas dice expresamente que un buey y un burro estaban junto al pesebre de Jesús.","options":["Verdadero","Falso"],"correctIndex":1,"explanation":"Falso. Ningún evangelio menciona al buey y al burro. Llegaron al pesebre por la tradición, inspirada en Isaías 1,3, y se hicieron populares con el pesebre de san Francisco en Greccio (1223)."},{"id":"n04q2","prompt":"¿De qué profeta viene el versículo que inspiró poner el buey y el burro en el pesebre?","options":["Jeremías","Jonás","Isaías","Daniel"],"correctIndex":2,"explanation":"Isaías 1,3: «El buey conoce a su dueño y el asno el pesebre de su amo». Los cristianos vieron en estos animales sencillos a quienes reconocen al Señor que muchos no supieron reconocer."},{"id":"n04q3","prompt":"¿Qué santo preparó en Greccio, en la Navidad de 1223, un pesebre con animales de verdad?","options":["San Francisco de Asís","San Vicente de Paúl","San Juan Bosco"],"correctIndex":0,"explanation":"San Francisco de Asís quiso «ver con los ojos» la pobreza de Belén y preparó en Greccio un pesebre con buey y burro. Se considera el origen de nuestra costumbre de armar nacimientos."}]'::jsonb, true)
-ON CONFLICT ("id") DO NOTHING;
-
-INSERT INTO "fiesta_days" ("id", "fiestaId", "dayNumber", "date", "label", "title", "piece", "pieceName", "layerImage",
-  "theme", "prayer", "purpose", "source", "questions", "published") VALUES (
-  'c0a5e5a0-2026-4000-8000-000000000205', 'c0a5e5a0-2026-4000-8000-0000000000aa', 5, '2026-12-20', 'Día 5', 'Ovejas en brazos del Buen Pastor', 'capa-5-ovejas', 'Las ovejas',
-  '/fiestas/navidad/5-ovejas.svg',
-  'Las ovejas no tienen fama de genios: se distraen, se pierden, se meten en problemas. Y aun así Dios escogió esa imagen para hablar de nosotros. En el pesebre las ponemos cerca del Niño porque los pastores llegaron con sus rebaños, y porque ese Niño es el Buen Pastor.
-
-El Pastor que carga
-
-Isaías anunció que el Señor cuidaría a su rebaño como un pastor: reúne a los corderos, los lleva en brazos y trata con cuidado a las ovejas que crían (Is 40,11). Jesús lo cumplió: «Yo soy el buen pastor; conozco a mis ovejas y ellas me conocen» (Jn 10,14). Y Juan el Bautista lo presentará como el Cordero de Dios (Jn 1,29): el Pastor se hizo también cordero.
-
-Domingo y antífona
-
-Hoy es el IV Domingo de Adviento. El Evangelio nos lleva a Nazaret: el ángel Gabriel anuncia a María que su Hijo recibirá el trono de David, su padre, y que su reino no tendrá fin (Lc 1,32-33). La antífona de hoy llama a Jesús Llave de David: lo que él abre nadie lo cierra (cf. Is 22,22; Ap 3,7). Él abre la puerta de la casa del Padre a las ovejas que se habían quedado afuera.
-
-¿Te sientes oveja perdida? Justo ahí es donde el Pastor te busca. Y si estás dentro del redil, mira a tu alrededor: ¿quién se quedó afuera en tu curso, en tu familia o en tu grupo?
-
-Frase para guardar en el corazón: «Yo soy el buen pastor» (Jn 10,11).
-
-[[mas]]
-Dato: en tiempos de Jesús el pastor conocía a cada oveja, la llamaba por su nombre y ellas reconocían su voz (cf. Jn 10,3-4). Dinámica: formen un círculo y cada uno diga el nombre de alguien que se ha alejado del grupo o de la Iglesia. Piensen juntos cómo invitarlo con cariño a la Misa de Navidad o a la próxima reunión, y repártanse a quién llamar.',
-  'Jesús, Buen Pastor,
-gracias por buscarme cuando me pierdo
-y por cargarme cuando ya no puedo más.
-Tú eres la Llave de David: abre lo que tengo cerrado,
-mis miedos, mis heridas, mis rencores.
-Enséñame a ir detrás de los que se quedan afuera
-y a llamarlos por su nombre, como tú.
-Amén.',
-  'Participa en la Misa de este domingo y busca hoy a alguien que se ha alejado (del grupo, de tu familia o de la fe): escríbele o llámale solo para saber cómo está e invítalo a la Misa de Navidad.', 'Lucas 1,26-38 (IV Domingo de Adviento) · Isaías 40,11 · Juan 10,11-14 · Isaías 22,22',
-  '[{"id":"n05q1","prompt":"En el Evangelio del IV Domingo de Adviento de este año (Lc 1,26-38), ¿qué anuncia el ángel Gabriel a María?","options":["Que debe huir a Egipto con José","Que los pastores vendrán a visitarla","Que Isabel será la madre del Mesías","Que su Hijo recibirá el trono de David y su reino no tendrá fin"],"correctIndex":3,"explanation":"Gabriel anuncia a María que concebirá un hijo, Jesús, que recibirá el trono de David y cuyo reino no tendrá fin (Lc 1,31-33). En 2026 el IV Domingo de Adviento cae el 20 de diciembre."},{"id":"n05q2","type":"truefalse","prompt":"En el Evangelio de Juan, Jesús dice: «Yo soy el buen pastor».","options":["Verdadero","Falso"],"correctIndex":0,"explanation":"Verdadero. En Juan 10,11 Jesús dice: «Yo soy el buen pastor. El buen pastor da su vida por las ovejas». Ese Pastor es el Niño que contemplamos en el pesebre."},{"id":"n05q3","prompt":"La antífona del 20 de diciembre llama a Jesús «Llave de David». ¿Qué expresa ese título?","options":["Que trabajó como carpintero en Nazaret","Que abre y nadie puede cerrar: nos abre la puerta del Reino","Que custodiaba las puertas del Templo de Jerusalén"],"correctIndex":1,"explanation":"Viene de Isaías 22,22 y Apocalipsis 3,7: el que tiene la llave de David abre y nadie cierra. Jesús abre lo que el pecado y el miedo habían cerrado, y nos deja entrar a la casa del Padre."}]'::jsonb, true)
-ON CONFLICT ("id") DO NOTHING;
-
-INSERT INTO "fiesta_days" ("id", "fiestaId", "dayNumber", "date", "label", "title", "piece", "pieceName", "layerImage",
-  "theme", "prayer", "purpose", "source", "questions", "published") VALUES (
-  'c0a5e5a0-2026-4000-8000-000000000206', 'c0a5e5a0-2026-4000-8000-0000000000aa', 6, '2026-12-21', 'Día 6', 'Los primeros invitados: los que nadie invitaba', 'capa-6-pastores', 'Los pastores',
-  '/fiestas/navidad/6-pastores.svg',
-  'Si hoy organizaras la fiesta más importante de la historia, ¿a quién invitarías primero? ¿Influencers, autoridades, famosos? Dios mandó la primera invitación a unos pastores que pasaban la noche al aire libre cuidando su rebaño.
-
-Los de la noche
-
-En tiempos de Jesús los pastores eran gente pobre y poco apreciada: vivían a la intemperie, olían a rebaño y no contaban para los importantes. Justo a ellos se les aparece el ángel, y la gloria del Señor los envuelve de luz (Lc 2,9). Les dice: no tengan miedo, les anuncio una gran alegría: hoy les ha nacido un Salvador (Lc 2,10-11). Ellos no se quedan pensando: van deprisa, encuentran al Niño y vuelven alabando a Dios y contando lo que han visto (Lc 2,16-20). Los últimos se convirtieron en los primeros misioneros.
-
-Oh Sol naciente
-
-La antífona de hoy llama a Jesús Sol que nace de lo alto, resplandor de la luz eterna, y le pide que venga a iluminar a los que viven en tinieblas y en sombra de muerte (cf. Lc 1,78-79). Esa luz llegó primero a los pastores, en plena noche.
-
-Esto es muy vicentino: Dios empieza por los de abajo. Federico Ozanam tenía apenas 20 años cuando, en 1833, empezó con otros universitarios a visitar a familias pobres de París. No esperó a ser «importante» para servir.
-
-Frase para guardar en el corazón: «No tengan miedo, les anuncio una gran alegría» (Lc 2,10).
-
-[[mas]]
-Dato: de aquel grupo de estudiantes nació la Sociedad de San Vicente de Paúl, que hoy tiene conferencias en muchos países. Dinámica: hagan una lista de los «pastores» de hoy en su barrio o ciudad: personas que trabajan de noche, que viven en la calle, que nadie invita. Escojan una forma sencilla y segura de llevarles una buena noticia esta Navidad, en grupo y con sus asesores.',
-  'Jesús, Sol que nace de lo alto,
-tú elegiste a los pastores para dar la primera noticia.
-Ilumina mis noches: mis dudas, mis miedos, mi cansancio.
-Quítame la vergüenza de hablar de ti.
-Que no me olvide de los que trabajan de noche,
-de los que duermen en la calle, de los que nadie invita.
-Que vaya deprisa, como los pastores, a encontrarte en ellos.
-Amén.',
-  'Saluda por su nombre y agradece hoy a alguien que sirve y casi nadie ve (el guardia, la señora de la limpieza, el recolector de basura, el vendedor de la esquina); si puedes, compártele algo caliente.', 'Lucas 2,8-20 · Lucas 1,78-79',
-  '[{"id":"n06q1","type":"truefalse","prompt":"Según san Lucas, los primeros en recibir el anuncio del nacimiento de Jesús fueron los sacerdotes del Templo de Jerusalén.","options":["Verdadero","Falso"],"correctIndex":1,"explanation":"Falso. Los primeros en recibir la noticia fueron unos pastores que velaban de noche su rebaño (Lc 2,8-11). Dios eligió como primeros invitados a gente pobre y poco valorada."},{"id":"n06q2","prompt":"¿Qué hicieron los pastores después de encontrar al Niño?","options":["Se quedaron callados sin contarlo a nadie","Fueron a avisar al rey Herodes","Se quedaron a vivir en Belén","Volvieron glorificando y alabando a Dios por lo que habían visto y oído"],"correctIndex":3,"explanation":"Lucas 2,20 dice que los pastores volvieron glorificando y alabando a Dios, y 2,17 que contaron lo que se les había dicho del Niño. Quien se encuentra con Jesús no se lo guarda: lo anuncia."},{"id":"n06q3","prompt":"¿Qué edad tenía Federico Ozanam cuando empezó, con otros universitarios, a servir a los pobres de París en 1833?","options":["Unos 20 años","Unos 40 años","Unos 60 años"],"correctIndex":0,"explanation":"Ozanam nació en 1813 y en 1833, con 20 años, inició con sus compañeros lo que hoy es la Sociedad de San Vicente de Paúl. Fue beatificado en 1997. La caridad no espera a que seas adulto."}]'::jsonb, true)
-ON CONFLICT ("id") DO NOTHING;
-
-INSERT INTO "fiesta_days" ("id", "fiestaId", "dayNumber", "date", "label", "title", "piece", "pieceName", "layerImage",
-  "theme", "prayer", "purpose", "source", "questions", "published") VALUES (
-  'c0a5e5a0-2026-4000-8000-000000000207', 'c0a5e5a0-2026-4000-8000-0000000000aa', 7, '2026-12-22', 'Día 7', 'Gloria a Dios y paz en la tierra', 'capa-7-angel', 'El ángel',
-  '/fiestas/navidad/7-angel.svg',
-  'Las notificaciones del celular nos traen de todo: memes, noticias tristes, chismes. La noche de Navidad llegó la mejor notificación de la historia, y el mensajero fue un ángel.
-
-Mensajeros de Dios
-
-Ángel significa mensajero. En la historia de la Navidad aparecen varias veces: Gabriel anuncia a Zacarías y a María, un ángel habla a José en sueños y otro anuncia a los pastores. De pronto, junto a él, aparece una multitud del ejército celestial que alaba a Dios: «Gloria a Dios en el cielo, y en la tierra paz a los hombres que ama el Señor» (Lc 2,13-14). Es el canto que rezamos en la Misa de los domingos y fiestas; en Adviento lo guardamos, para cantarlo con más fuerza en Navidad.
-
-Oh Rey de las naciones
-
-La antífona de hoy llama a Jesús Rey de las naciones y piedra angular que de dos pueblos hace uno solo. Su paz no es la del más fuerte: él derriba los muros que nos dividen (cf. Ef 2,14). El profeta lo llamó Príncipe de la paz (Is 9,5).
-
-El ángel no solo canta: anuncia. A ti también te toca ser mensajero de buenas noticias en un mundo acostumbrado a las malas. Y la paz empieza cerca: en tu casa, en tu grupo de WhatsApp, con ese hermano o ese amigo con el que ya no te hablas.
-
-Frase para guardar en el corazón: «Gloria a Dios en el cielo, y en la tierra paz» (Lc 2,14).
-
-[[mas]]
-Dato: santa Catalina Labouré contó que en julio de 1830, la noche de la primera aparición de la Virgen, la despertó un niño vestido de blanco, a quien reconoció como su ángel de la guarda, y la condujo a la capilla. Dinámica: cada uno escribe una «buena noticia» sobre otro miembro del grupo (algo bueno que ha visto en él) y se la entrega como mensajero. Terminen cantando juntos el Gloria.',
-  'Señor Jesús, Rey de las naciones y Príncipe de la paz,
-quiero unirme al canto de los ángeles: ¡gloria a ti!
-Derriba los muros que levanto con mis palabras y mis silencios.
-Hazme mensajero de buenas noticias
-en mi casa, en mis redes, en mi colegio o en mi trabajo.
-Que mi Navidad tenga sabor a reconciliación.
-Amén.',
-  'Da hoy el primer paso para hacer las paces con alguien de quien estás distanciado (un familiar, un amigo): un mensaje, un abrazo o un «perdóname» sincero.', 'Lucas 2,9-14 · Efesios 2,14 · Isaías 9,5',
-  '[{"id":"n07q1","prompt":"¿Qué significa la palabra «ángel»?","options":["Guerrero","Guardián","Mensajero","Espíritu de luz"],"correctIndex":2,"explanation":"«Ángel» viene del griego ángelos, que significa mensajero. El nombre dice su misión: llevar los mensajes de Dios, como Gabriel a María o el ángel a los pastores."},{"id":"n07q2","type":"truefalse","prompt":"El himno del Gloria que rezamos en la Misa comienza con el canto de los ángeles en Belén, y no se dice en los domingos de Adviento.","options":["Verdadero","Falso"],"correctIndex":0,"explanation":"Verdadero. El Gloria comienza con las palabras de Lucas 2,14. En los domingos de Adviento (y de Cuaresma) se omite, para que resuene con alegría nueva en la Navidad."},{"id":"n07q3","prompt":"Según santa Catalina Labouré, ¿quién la condujo a la capilla la noche de la primera aparición de la Virgen, en 1830?","options":["Una Hija de la Caridad anciana","Un niño vestido de blanco, que ella reconoció como su ángel de la guarda","San Vicente de Paúl en persona"],"correctIndex":1,"explanation":"Catalina, novicia de las Hijas de la Caridad en París, contó que un niño luminoso vestido de blanco la despertó y la guio a la capilla. Ese mismo año recibió el encargo de la Medalla Milagrosa."}]'::jsonb, true)
-ON CONFLICT ("id") DO NOTHING;
-
-INSERT INTO "fiesta_days" ("id", "fiestaId", "dayNumber", "date", "label", "title", "piece", "pieceName", "layerImage",
-  "theme", "prayer", "purpose", "source", "questions", "published") VALUES (
-  'c0a5e5a0-2026-4000-8000-000000000208', 'c0a5e5a0-2026-4000-8000-0000000000aa', 8, '2026-12-23', 'Día 8', 'José: el que ama sin hacer ruido', 'capa-8-jose', 'San José',
-  '/fiestas/navidad/8-jose.svg',
-  'Haz la prueba: busca en los evangelios una sola palabra dicha por san José. No la vas a encontrar. Ni una frase. Y sin embargo, sin él no habría pesebre, ni huida a Egipto, ni casa en Nazaret.
-
-El hombre justo
-
-San Mateo cuenta que José, al saber que María esperaba un hijo, no quiso exponerla públicamente y pensó separarse de ella en secreto. Era un hombre justo. Pero un ángel le habló en sueños: no temas recibir a María, tu esposa, porque lo que ha concebido viene del Espíritu Santo; tendrá un hijo y le pondrás por nombre Jesús (Mt 1,20-21). Al despertar, José hizo lo que el ángel del Señor le había mandado (Mt 1,24). Sin discursos: con hechos.
-
-Oh Emmanuel
-
-La última antífona «Oh» llama a Jesús Emmanuel, que significa Dios con nosotros (Is 7,14; Mt 1,23): «Oh Emmanuel, Rey y legislador nuestro, esperanza de las naciones… ven a salvarnos». José fue de los primeros en vivirlo: tuvo a Dios con él, en sus brazos y en su taller.
-
-José es el santo de los que sirven sin buscar likes. Cuida, protege, trabaja, se levanta de noche si hace falta. Es lo que pedía san Vicente: amar a Dios «a costa de nuestros brazos y con el sudor de nuestra frente». En tu casa hay personas así: papás, abuelos, hermanos mayores que sostienen todo en silencio.
-
-Frase para guardar en el corazón: José hizo lo que el ángel del Señor le había mandado (Mt 1,24).
-
-[[mas]]
-Dato: en 1870 el papa Pío IX declaró a san José patrono de la Iglesia universal, y en 2020, a los 150 años, el papa Francisco le dedicó la carta Patris corde («Con corazón de padre»). Dinámica: escriban juntos tarjetas de agradecimiento para quienes sostienen la comunidad sin que se note (catequistas, asesores, quien abre el templo, quien limpia) y entréguenlas en Navidad.',
-  'San José, hombre justo y silencioso,
-enséñame a escuchar a Dios aunque no lo entienda todo.
-Jesús, Emmanuel, Dios con nosotros,
-ven a mi casa, a mi familia, a mis planes.
-Dame un corazón valiente para cuidar a los demás
-y manos dispuestas a servir aunque nadie me vea.
-Ven, Señor, no tardes.
-Amén.',
-  'Agradece hoy en persona, con palabras concretas, a quien sostiene tu hogar (papá, mamá, abuelos, tíos) y ayúdale en una tarea que normalmente hace solo.', 'Mateo 1,18-24 · Isaías 7,14',
-  '[{"id":"n08q1","type":"truefalse","prompt":"En los evangelios no aparece ninguna palabra pronunciada por san José.","options":["Verdadero","Falso"],"correctIndex":0,"explanation":"Verdadero. Los evangelios no recogen ni una frase de José, pero sí sus hechos: recibe a María, pone el nombre a Jesús, protege a la familia y huye a Egipto. Su santidad habla con obras."},{"id":"n08q2","prompt":"¿Qué significa el nombre «Emmanuel»?","options":["Dios salva","Hijo de David","Dios con nosotros","Príncipe de la paz"],"correctIndex":2,"explanation":"Emmanuel significa «Dios con nosotros» (Is 7,14; Mt 1,23). «Dios salva» es el significado del nombre Jesús, por eso el ángel le dice a José que así lo llame, «porque salvará a su pueblo de sus pecados» (Mt 1,21)."},{"id":"n08q3","prompt":"Según Mateo 1,24, ¿qué hizo José al despertar del sueño?","options":["Se fue de Nazaret sin avisar","Hizo lo que el ángel le había mandado y recibió a María como esposa","Fue al Templo a consultar a los sacerdotes"],"correctIndex":1,"explanation":"José obedeció con prontitud: hizo lo que el ángel del Señor le había mandado y recibió a María en su casa. Su fe se vuelve decisión concreta, por eso es modelo para quien quiere escuchar a Dios."}]'::jsonb, true)
-ON CONFLICT ("id") DO NOTHING;
-
-INSERT INTO "fiesta_days" ("id", "fiestaId", "dayNumber", "date", "label", "title", "piece", "pieceName", "layerImage",
-  "theme", "prayer", "purpose", "source", "questions", "published") VALUES (
-  'c0a5e5a0-2026-4000-8000-000000000209', 'c0a5e5a0-2026-4000-8000-0000000000aa', 9, '2026-12-24', 'Día 9', 'Nochebuena: el sí de María abre la puerta', 'capa-9-maria', 'María',
+  'c0a5e5a0-2026-4000-8000-000000000202', 'c0a5e5a0-2026-4000-8000-0000000000aa', 2, '2026-12-17', 'Día 2 · Escuchar', 'Volver a mirarnos a los ojos', 'capa-9-maria', 'María',
   '/fiestas/navidad/9-maria.svg',
-  'Hay decisiones que cambian una vida. La de una joven de Nazaret cambió la historia: aquí está la esclava del Señor, hágase en mí según tu palabra (Lc 1,38). Sin ese sí, hoy no habría Nochebuena.
+  'Entre Nazaret y la zona de Judea donde la tradición sitúa la casa de Isabel hay más de cien kilómetros. María los recorrió por caminos de montaña y «de prisa» (Lc 1,39). Sin bus, sin GPS y sin un solo mensaje de voz.
 
-La primera que preparó la Navidad
+El signo de hoy
 
-María no tenía todas las respuestas. Preguntó cómo sería eso, pero confió. Después vinieron el viaje a Belén, las puertas cerradas, el establo. Y ella guardaba todas estas cosas y las meditaba en su corazón (Lc 2,19). De eso se trataba esta novena: preparar el corazón como María, con silencio, con fe y con disponibilidad.
+Pon una silla vacía junto a tu pesebre y recuerda a alguien que necesita compañía, sin contarle a nadie su vida. Hoy ganas a María: la que no se quedó encerrada con su alegría, sino que salió a visitar.
 
-Esta noche
+La Palabra de hoy
 
-Hoy es Nochebuena. Muchas familias del Ecuador participan en la Misa de Nochebuena o Misa del Gallo, en la noche o a la medianoche. Prepárate: si tienes algo pendiente con Dios, busca la Confesión; llega a tiempo, deja el celular y canta con ganas. En muchas ciudades y pueblos, como Cuenca, se vive también el Pase del Niño: procesiones llenas de color, música y niños disfrazados que acompañan al Niño Jesús. Que la fiesta no te haga olvidar al Festejado.
+María acaba de recibir el anuncio del ángel y, en lugar de quedarse en casa, va a ver a su prima Isabel. Antes de cualquier discurso, basta su saludo para que el niño salte de alegría en el vientre de Isabel, que, llena del Espíritu Santo, exclama: «¡Dichosa tú, que has creído!» (Lc 1,45). María lleva a Jesús y, al mismo tiempo, sabe recibir lo que Isabel tiene para darle.
 
-La Medalla Milagrosa nos enseñó a rezar: «Oh María sin pecado concebida, rogad por nosotros que recurrimos a vos». Como jóvenes marianos vicencianos, sabemos que María siempre nos lleva a Jesús y a los pobres. Hoy colocas su figura: la Madre que espera. Esta noche llega su Hijo.
+Lo que nos dice el Papa León XIV
 
-Frase para guardar en el corazón: Hágase en mí según tu palabra (Lc 1,38).
+El Papa lo dice en tres palabras: «¡Cuidemos las relaciones!» (Magnifica Humanitas 239). Nos invita a proteger los encuentros en persona y la atención mutua, sobre todo con quienes viven solos.
+
+Como vicentinos
+
+Nos pasa: alguien nos cuenta algo y ya estamos preparando la respuesta o mirando la pantalla. Escuchamos para corregir o para demostrar que sabemos. La tecnología facilita contactos, pero hay conversaciones que necesitan tiempo y silencio, y esa atención no se compra ni se automatiza. Para san Vicente y santa Luisa, visitar a los pobres era presencia personal y servicio delicado, no llegar con un discurso y salir corriendo. Quizá la Buena Noticia que necesitas hoy venga de los labios de quien escuchas.
+
+Frase para guardar en el corazón: ¡Dichosa tú, que has creído! (Lc 1,45)
+
+¿Quién necesita hoy que lo escuches sin mirar el celular y sin darle consejos de inmediato?
 
 [[mas]]
-Dato: la Juventud Mariana Vicenciana tiene su origen en las apariciones de la Virgen de la Medalla Milagrosa a santa Catalina Labouré (1830) y fue aprobada por el papa Pío IX en 1847. Dinámica: antes de salir a la Misa, cada uno diga en voz alta un sí concreto que quiere darle a Dios en el año que viene, y terminen rezando juntos un Avemaría frente al pesebre.',
-  'María, Madre de Jesús y madre mía,
-tú dijiste sí sin tenerlo todo claro.
-Enséñame a confiar como tú
-y a guardar en el corazón lo que Dios hace en mi vida.
-Prepárame para recibir a tu Hijo esta noche.
-Que mi casa sea un establo abierto y mi corazón, un pesebre limpio.
-Oh María sin pecado concebida, ruega por nosotros que recurrimos a ti.
-Amén.',
-  'Prepárate para la Misa de Nochebuena con un rato de silencio (o la Confesión, si puedes) y ayuda en casa con la cena para que nadie se quede solo sirviendo.', 'Lucas 1,26-38 · Lucas 2,1-7.19',
-  '[{"id":"n09q1","prompt":"¿Qué respondió María al ángel Gabriel en la Anunciación?","options":["«No soy digna, busca a otra»","«Déjame consultarlo con José»","«Eso es imposible»","«Aquí está la esclava del Señor, hágase en mí según tu palabra»"],"correctIndex":3,"explanation":"En Lucas 1,38 María responde con un sí libre y confiado. Antes preguntó «¿cómo será eso?», porque la fe no impide preguntar: María pregunta y luego se fía de Dios."},{"id":"n09q2","type":"truefalse","prompt":"La Juventud Mariana Vicenciana tiene su origen en las apariciones de la Medalla Milagrosa a santa Catalina Labouré.","options":["Verdadero","Falso"],"correctIndex":0,"explanation":"Verdadero. La Virgen pidió a santa Catalina Labouré, en 1830, que se formara una asociación de jóvenes; el papa Pío IX la aprobó en 1847. Hoy es la JMV, presente en muchos países, también en Ecuador."},{"id":"n09q3","prompt":"Según Lucas 2,19, ¿qué hacía María con todo lo que vivía?","options":["Lo contaba a todos en Belén","Lo guardaba y lo meditaba en su corazón","Lo escribía para los apóstoles"],"correctIndex":1,"explanation":"María guardaba y meditaba todo en su corazón. Es el modelo de la oración: dejar que lo que Dios hace en nuestra vida baje del pensamiento al corazón."}]'::jsonb, true)
+
+Dinámica para jóvenes: Tres minutos de presencia. En parejas, uno habla tres minutos sobre un tema cotidiano (una afición, una meta); el otro escucha sin mirar el celular ni dar consejos, y luego resume lo que entendió y pregunta si captó bien. Cambien de roles y, al final, acuerden juntos una regla de escucha para el grupo.
+
+Para compartir en grupo: ¿Qué nos enseña la visita de María sobre tomar la iniciativa? ¿Cuándo damos consejos antes de comprender lo que alguien necesita?',
+  'Señor Jesús, que llegaste a Isabel en el encuentro con María, enséñanos a escuchar sin prisa. Haz de nuestros hogares lugares de confianza y de nuestras visitas misioneras espacios de encuentro donde tu Palabra encuentre tierra buena. Amén.',
+  'Llama o visita hoy a una persona mayor o que vive sola y que tu familia conoce (un abuelo, una tía, una vecina) y escúchala sin prisa y sin el celular en la mano.', 'Lucas 1,39-45 · Novena «Dios se hizo humano», Corazón de Paúl',
+  '[{"id":"n02q1","prompt":"Según el texto de hoy, ¿qué muestra la Visitación sobre la manera de llevar a Jesús a otros?","options":["Que primero hay que preparar bien lo que se va a decir","Que basta el saludo de quien lleva a Jesús, y que también se recibe lo que el otro ofrece","Que la alegría de Dios se guarda en silencio hasta estar preparados","Que se debe visitar solo a quien lo ha pedido"],"correctIndex":1,"explanation":"Antes de cualquier discurso, el saludo de María llenó de alegría a Isabel; y María también supo recibir lo que Isabel tenía para darle."},{"id":"n02q2","type":"truefalse","prompt":"Según la reflexión de hoy, la Buena Noticia que necesitas puede venir de los labios de la persona a quien escuchas.","options":["Verdadero","Falso"],"correctIndex":0,"explanation":"Verdadero. Así termina el texto: escuchar no es solo dar; como María con Isabel, también recibimos lo que el otro tiene para ofrecernos."},{"id":"n02q3","prompt":"En Magnifica Humanitas 239, cuando el Papa dice «¡Cuidemos las relaciones!», ¿qué invita a proteger?","options":["Los encuentros en persona y la atención mutua, sobre todo con quienes viven solos","La privacidad de nuestros datos en las redes sociales","Las relaciones familiares por encima de las amistades","La comunicación digital con quienes viven lejos"],"correctIndex":0,"explanation":"El Papa pide proteger los encuentros presenciales y la atención recíproca, especialmente con quienes viven solos. Esa atención, dice el texto, no se compra ni se automatiza."}]'::jsonb, true)
 ON CONFLICT ("id") DO NOTHING;
 
 INSERT INTO "fiesta_days" ("id", "fiestaId", "dayNumber", "date", "label", "title", "piece", "pieceName", "layerImage",
   "theme", "prayer", "purpose", "source", "questions", "published") VALUES (
-  'c0a5e5a0-2026-4000-8000-000000000210', 'c0a5e5a0-2026-4000-8000-0000000000aa', 10, '2026-12-25', 'Día de Navidad', '¡Nació! Dios se hizo uno de nosotros', 'capa-10-nino', 'El Niño Jesús',
-  '/fiestas/navidad/10-nino.svg',
-  '¡Feliz Navidad! Ya puedes poner la figura que faltaba: el Niño Jesús. Todo lo que armaste estos días (el establo, la estrella, el pesebre, los animales, los pastores, el ángel, José y María) tenía sentido para esto: para que Él esté en el centro.
+  'c0a5e5a0-2026-4000-8000-000000000203', 'c0a5e5a0-2026-4000-8000-0000000000aa', 3, '2026-12-18', 'Día 3 · Cuidar', 'Un Dios que necesita ser cuidado', 'capa-3-pesebre', 'El pesebre',
+  '/fiestas/navidad/3-pesebre.svg',
+  'Un potrillo se pone de pie poco después de nacer. Un bebé humano, en cambio, tarda meses en sostener solo su cabeza. Dios eligió nacer así: como el más frágil de todos, en brazos de otros.
 
-La Palabra se hizo carne
+El signo de hoy
 
-San Juan lo dice en una frase que nunca terminamos de entender: «Y la Palabra se hizo carne y habitó entre nosotros» (Jn 1,14). El Dios infinito se hizo bebé, con frío, con hambre, necesitado de una madre. No vino a mirarnos desde arriba: vino a vivir nuestra vida, con sus alegrías y sus lágrimas. Ya no estamos solos.
+Coloca una manta o unos pañales junto al pesebre, como memoria de la fragilidad de los pequeños. Y hoy ganas justamente el pesebre: el comedero de animales que María convirtió en cuna.
 
-Nació pobre
+La Palabra de hoy
 
-Jesús no nació en un palacio sino entre animales y pastores (Lc 2,1-20). Por eso los vicentinos tenemos una misión clara: buscarlo donde él quiso estar. San Vicente enseñaba a «dar la vuelta a la medalla»: mirar en el pobre el rostro de Cristo. Y Jesús mismo lo dirá: cada vez que lo hicieron con uno de estos más pequeños, conmigo lo hicieron (Mt 25,40). La Navidad no termina hoy: empieza.
+Lucas lo cuenta con una sencillez que conmueve: a María le llegó la hora, dio a luz a su hijo primogénito, «lo envolvió en pañales y lo acostó en un pesebre» (Lc 2,7). El que sostiene toda la creación acepta depender de los cuidados de una madre. No es una imagen decorativa: necesitar ayuda es parte de ser humano, y cuidar es una manera de responder al amor de Dios.
 
-La historia sigue
+Lo que nos dice el Papa León XIV
 
-Los Reyes Magos todavía vienen en camino: la tradición celebra su llegada el 6 de enero, en la fiesta de la Epifanía (en algunos países la liturgia la traslada al domingo cercano). Deja tu pesebre armado y sigue rezando frente a él en familia.
+El Papa pide una responsabilidad compartida en la educación digital y un acompañamiento que proteja la dignidad de niños y jóvenes. Lo llama una «forma concreta de caridad» (Magnifica Humanitas 238).
 
-Frase para guardar en el corazón: «Y la Palabra se hizo carne y habitó entre nosotros» (Jn 1,14).
+Como vicentinos
+
+Santa Luisa de Marillac y las primeras Hijas de la Caridad hicieron del cuidado de los niños abandonados una tarea concreta y organizada. Los niños necesitan mucho más que cosas: seguridad, cariño, juego y tiempo. Si tienes hermanos, primos o sobrinos pequeños, o acompañas niños en la catequesis o la misión, eres parte de ese cuidado: dar ejemplo con la pantalla, escucharlos sin burlarte y avisar a un adulto responsable cuando algo no está bien.
+
+Frase para guardar en el corazón: La ternura necesita responsabilidad.
+
+¿Quién te cuidó cuando eras pequeño, y a quién te toca cuidar a ti ahora?
 
 [[mas]]
-Dato: la Navidad no dura un solo día. La Iglesia la celebra durante una octava, hasta el 1 de enero, solemnidad de Santa María, Madre de Dios, y todo el tiempo de Navidad llega hasta la fiesta del Bautismo del Señor. Dinámica: reúnanse frente al pesebre, coloquen juntos al Niño, canten un villancico y decidan en grupo un servicio concreto (visitar un hogar de ancianos, acompañar a una familia necesitada) antes del 6 de enero.',
-  'Jesús, Niño de Belén, ¡bienvenido!
-Gracias por hacerte pequeño para que yo pudiera acercarme sin miedo.
-Gracias por nacer pobre y quedarte con los pobres.
-Hoy te pongo en el centro de mi pesebre y de mi vida.
-Enséñame a reconocerte en cada persona que sufre
-y a llevar tu alegría a mi casa y a mi barrio.
-Con María y José, te adoro y te digo: quédate conmigo.
-Amén.',
-  'Lleva hoy la alegría de la Navidad a alguien que la pasa solo o triste (un vecino anciano, un familiar enfermo, alguien que vive en la calle) con una visita, una llamada o un saludo con cariño.', 'Lucas 2,1-20 · Juan 1,1-14 · Mateo 25,40',
-  '[{"id":"n10q1","prompt":"¿Qué dice san Juan en el prólogo de su Evangelio (Jn 1,14)?","options":["«El Reino de Dios está cerca»","«Bienaventurados los pobres»","«Y la Palabra se hizo carne y habitó entre nosotros»"],"correctIndex":2,"explanation":"Juan 1,14 resume el misterio de la Navidad: la Encarnación. La Palabra eterna de Dios, el Hijo, se hizo hombre verdadero sin dejar de ser Dios, y puso su tienda entre nosotros."},{"id":"n10q2","type":"truefalse","prompt":"«Dar la vuelta a la medalla», como enseñaba san Vicente de Paúl, significa descubrir en el pobre el rostro de Cristo.","options":["Verdadero","Falso"],"correctIndex":0,"explanation":"Verdadero. San Vicente invitaba a mirar más allá de la apariencia de la persona pobre, como quien da la vuelta a una medalla, para encontrar a Cristo. Es la misma lógica de Mateo 25,40."},{"id":"n10q3","type":"truefalse","prompt":"La Navidad se celebra solo el 25 de diciembre; el 26 ya terminó el tiempo de Navidad.","options":["Verdadero","Falso"],"correctIndex":1,"explanation":"Falso. La Iglesia celebra la Navidad durante una octava (hasta el 1 de enero, Santa María, Madre de Dios) y el tiempo de Navidad continúa hasta la fiesta del Bautismo del Señor. ¡Hay tiempo para seguir celebrando y sirviendo!"},{"id":"n10q4","prompt":"¿Qué fiesta celebra la manifestación de Jesús a los Reyes Magos?","options":["La Presentación del Señor","La Epifanía","Pentecostés","La Anunciación"],"correctIndex":1,"explanation":"La Epifanía, tradicionalmente el 6 de enero, celebra que Jesús se manifiesta a todos los pueblos, representados por los Magos de Oriente. La Presentación es el 2 de febrero y la Anunciación el 25 de marzo."}]'::jsonb, true)
+
+Dinámica para jóvenes: Semáforo del cuidado. Lean situaciones inventadas (un amigo que respeta un límite, alguien que pide tu contraseña, un desconocido que pide una foto privada, un compañero que recibe burlas) y clasifíquenlas en verde, amarillo o rojo. Decidan qué hacer en cada caso: consultar, bloquear, guardar evidencia si corresponde o acudir a un adulto responsable, sin mostrar capturas reales. Cierren con tres recomendaciones para una convivencia digital segura.
+
+Para compartir en grupo: ¿Qué significa que Dios haya querido necesitar cuidados? ¿Qué necesitan los niños además de comida y regalos?',
+  'Niño Jesús, que encontraste abrigo en los brazos de María, protege a quienes crecen entre dificultades. Danos manos delicadas, adultos responsables y comunidades que sepan prevenir el daño y acompañar con ternura. Amén.',
+  'Regala hoy tiempo sin pantallas a un niño de tu familia o de tu comunidad (jueguen, lean un cuento o armen juntos el pesebre), en un espacio compartido y con permiso de su familia.', 'Lucas 2,6-7 · Novena «Dios se hizo humano», Corazón de Paúl',
+  '[{"id":"n03q1","type":"truefalse","prompt":"Según el texto de hoy, el Papa llama «forma concreta de caridad» al acompañamiento que protege la dignidad de niños y jóvenes en la educación digital.","options":["Verdadero","Falso"],"correctIndex":0,"explanation":"Verdadero (Magnifica Humanitas 238). Proteger a los pequeños, también en lo digital, es amor puesto en práctica y una responsabilidad compartida."},{"id":"n03q2","prompt":"Según la reflexión, ¿qué nos enseña que el Hijo de Dios aceptara depender de los cuidados de una madre?","options":["Que la fragilidad es una prueba que hay que superar cuanto antes","Que necesitar ayuda es parte de ser humano, y cuidar es una manera de responder al amor de Dios","Que los niños deben aprender pronto a valerse por sí mismos","Que el pesebre es, sobre todo, una imagen tierna para decorar"],"correctIndex":1,"explanation":"El texto dice que no es una imagen decorativa: necesitar ayuda es parte de ser humano, y cuidar es una manera de responder al amor de Dios."},{"id":"n03q3","prompt":"Cuidas a tus primos pequeños y uno te cuenta algo que te preocupa. Según lo leído hoy, ¿qué te toca hacer?","options":["Guardar el secreto para no perder su confianza","Preguntarle todos los detalles para saber exactamente qué pasó","Escucharlo sin burlarte y avisar a un adulto responsable","Resolverlo tú directamente con la persona implicada"],"correctIndex":2,"explanation":"La reflexión pide escuchar a los niños sin burlarse y avisar a un adulto responsable cuando algo no está bien: la ternura necesita responsabilidad."}]'::jsonb, true)
+ON CONFLICT ("id") DO NOTHING;
+
+INSERT INTO "fiesta_days" ("id", "fiestaId", "dayNumber", "date", "label", "title", "piece", "pieceName", "layerImage",
+  "theme", "prayer", "purpose", "source", "questions", "published") VALUES (
+  'c0a5e5a0-2026-4000-8000-000000000204', 'c0a5e5a0-2026-4000-8000-0000000000aa', 4, '2026-12-19', 'Día 4 · Acompañar', 'Jóvenes que necesitan algo más que una conexión', 'capa-5-ovejas', 'Las ovejas',
+  '/fiestas/navidad/5-ovejas.svg',
+  '¿Cuántos mensajes recibiste hoy? Ahora la pregunta difícil: ¿cuántas personas te preguntaron de verdad cómo estás y se quedaron a escuchar la respuesta?
+
+El signo de hoy
+
+Enciende una lámpara o una luz LED junto al pesebre, por los jóvenes que buscan sentido y esperanza. Hoy ganas las ovejas: Jesús, el Buen Pastor, llama a cada una por su nombre (Jn 10,3). No eres un número ni un perfil más.
+
+La Palabra de hoy
+
+Un hombre llega corriendo, se arrodilla ante Jesús y le pregunta qué hacer para tener vida eterna. Ha cumplido los mandamientos desde joven, pero busca algo más. Marcos cuenta que Jesús lo miró con amor y le propuso algo exigente: vender lo que tenía, darlo a los pobres y seguirlo (Mc 10,21). El hombre se fue triste, porque tenía muchos bienes. Jesús no lo trató como un caso perdido y respetó su libertad.
+
+Lo que nos dice el Papa León XIV
+
+El Papa habla de la capacidad de «reconocer un rostro» (Magnifica Humanitas 114): eso distingue el cuidado verdadero. Para acompañar a las nuevas generaciones hacen falta formación y cercanía.
+
+Como vicentinos
+
+Muchos jóvenes reciben mensajes todo el día y aun así se sienten solos: pesan las comparaciones, la presión por tener éxito y el miedo a no ser aceptados. El celo vicentino no impone respuestas; nace del deseo de que otros encuentren a Cristo y descubran su vocación. Acompañar no es controlar: es mirar con amor, orientar y respetar la libertad. Y si alguien atraviesa un sufrimiento serio, ayúdalo a buscar apoyo adecuado: la oración y la amistad no reemplazan la atención profesional cuando hace falta.
+
+Frase para guardar en el corazón: Jesús lo miró con amor (Mc 10,21).
+
+¿Quién de tu entorno está muy conectado, pero quizá se siente solo?
+
+[[mas]]
+
+Dinámica para jóvenes: Laboratorio de la amistad. En equipos, analicen casos inventados: un amigo que escucha, otro que exige tu ubicación o tus contraseñas, otro que te anima a participar y alguien que se burla cuando le pones un límite; distingan amistad, cuidado y control. Luego diseñen un encuentro juvenil que de verdad les gustaría organizar (deporte, música, voluntariado o diálogo), pensando cómo incluir a quien llega solo y cómo respetar a quien prefiere no participar.
+
+Para compartir en grupo: ¿Cómo miró Jesús al joven del Evangelio? ¿Qué diferencia hay entre acompañar y controlar?',
+  'Jesús, que miraste con amor a quien buscaba la vida eterna, ilumina los caminos de nuestros jóvenes. Danos paciencia para acompañar sus búsquedas, valentía para anunciarte y generosidad para confiarles responsabilidades. Amén.',
+  'Invita hoy, en persona o por mensaje, a alguien que suele quedarse solo a sumarse a un plan concreto de tu grupo (la novena, un partido, un servicio) y respeta su respuesta si dice que no.', 'Marcos 10,17-22 · Juan 10,3 · Novena «Dios se hizo humano», Corazón de Paúl',
+  '[{"id":"n04q1","type":"truefalse","prompt":"Según el texto de hoy, Jesús primero le propuso al hombre algo exigente y, después, cuando lo vio dudar, lo miró con amor.","options":["Verdadero","Falso"],"correctIndex":1,"explanation":"Falso. El orden es el inverso: Jesús lo miró con amor y luego le propuso vender sus bienes, darlos a los pobres y seguirlo (Mc 10,21). La mirada de amor va primero."},{"id":"n04q2","prompt":"Según Magnifica Humanitas 114, citada hoy, ¿qué distingue al cuidado verdadero?","options":["La capacidad de «reconocer un rostro»","Estar disponible en línea en todo momento","Tener siempre la respuesta correcta","Saber en dónde está el otro en cada momento"],"correctIndex":0,"explanation":"El Papa habla de «reconocer un rostro»: eso distingue el cuidado verdadero. Por eso hoy ganas las ovejas: el Buen Pastor llama a cada una por su nombre."},{"id":"n04q3","prompt":"Un amigo de tu grupo lleva semanas muy triste y dice que ya nada tiene sentido. Según lo leído hoy, ¿qué haría un vicentino?","options":["Rezar por él y esperar, porque la oración y la amistad bastan","Darle enseguida todas las respuestas para que deje de dudar","Acompañarlo de cerca y ayudarlo a buscar apoyo adecuado, también profesional","Revisar su celular para saber con quién está hablando"],"correctIndex":2,"explanation":"El texto dice que, ante un sufrimiento serio, hay que ayudar a buscar apoyo adecuado: la oración y la amistad no reemplazan la atención profesional cuando hace falta."}]'::jsonb, true)
+ON CONFLICT ("id") DO NOTHING;
+
+INSERT INTO "fiesta_days" ("id", "fiestaId", "dayNumber", "date", "label", "title", "piece", "pieceName", "layerImage",
+  "theme", "prayer", "purpose", "source", "questions", "published") VALUES (
+  'c0a5e5a0-2026-4000-8000-000000000205', 'c0a5e5a0-2026-4000-8000-0000000000aa', 5, '2026-12-20', 'Día 5 · Acoger', '¿Hay lugar para ellos en nuestra casa?', 'capa-4-buey-burro', 'El buey y el burro',
+  '/fiestas/navidad/4-buey-burro.svg',
+  '¿Sabías que la palabra griega que Lucas usa para «posada», katályma, también puede significar el cuarto de huéspedes de una casa? Sea como sea, no hubo lugar para ellos.
+
+El signo de hoy
+
+Pon junto al pesebre una puerta abierta de cartón o de papel. Hoy ganas el buey y el burro. Ojo: el Evangelio no los menciona; vienen de la tradición, inspirada en Isaías, donde el buey conoce a su dueño y el asno el pesebre de su amo (Is 1,3). Desde hace siglos los ponemos ahí como los que sí hicieron sitio cuando no había lugar.
+
+La Palabra de hoy
+
+Un edicto del emperador obliga a todos a empadronarse, y José sube de Nazaret a Belén con María, que está embarazada. Allí le llega la hora del parto, y el Hijo de Dios nace lejos de las seguridades que toda familia necesita, «porque no había lugar para ellos en la posada» (Lc 2,7). El Evangelio no dice quién les cerró la puerta; sí muestra que el Salvador llegó en medio de la precariedad.
+
+Lo que nos dice el Papa León XIV
+
+Para el Papa, la justicia debe partir de «los más vulnerables» (Magnifica Humanitas 78), y entre ellos nombra a migrantes y desplazados, que reclaman nuestra atención y nuestra participación.
+
+Como vicentinos
+
+Hoy también llega gente a un barrio, a un colegio o a un grupo sin conocer a nadie: familias desplazadas, migrantes o quien simplemente se siente fuera. A veces las puertas que cerramos no son de madera: son prejuicios, chistes sobre el origen de alguien o códigos internos que hacen sentir extraño al nuevo. El carisma vicentino organiza la hospitalidad: preguntar qué necesita quien llega, qué desea y qué puede aportar, sin hablar por él ni invadir su intimidad.
+
+Frase para guardar en el corazón: No había lugar para ellos en la posada (Lc 2,7). Que en nosotros sí lo haya.
+
+¿Quién podría encontrar en ti un espacio para comenzar de nuevo?
+
+[[mas]]
+
+Dinámica para jóvenes: El primer día. Imaginen que llega alguien nuevo a su grupo: no entiende las reglas, no conoce a nadie o le cuesta llegar. Diseñen un recorrido de bienvenida de principio a fin (quién saluda, cómo se explica la actividad, cómo se invita sin presionar) y revisen si su plan da por hecho que todos tienen celular, dinero o transporte. Elijan una barrera real que puedan quitar.
+
+Para compartir en grupo: ¿Cuándo excluimos sin darnos cuenta? ¿Cómo acoger sin invadir la intimidad de nadie?',
+  'Jesús de Belén, que viniste a habitar entre nosotros sin exigir privilegios, abre nuestras puertas. Que sepamos recibir con prudencia, respeto y alegría a quienes necesitan un hogar, una oportunidad o una comunidad. Amén.',
+  'Sé hoy la persona de bienvenida: acércate a alguien nuevo o que suele quedarse aparte (en tu curso, tu trabajo, tu parroquia o tu grupo), salúdalo por su nombre y preséntale a otros.', 'Lucas 2,1-7 · Isaías 1,3 · Novena «Dios se hizo humano», Corazón de Paúl',
+  '[{"id":"n05q1","type":"truefalse","prompt":"Según el texto de hoy, el Evangelio de Lucas cuenta que el dueño de la posada les cerró la puerta a José y a María.","options":["Verdadero","Falso"],"correctIndex":1,"explanation":"Falso. El texto lo subraya: el Evangelio no dice quién les cerró la puerta; sí muestra que el Salvador llegó en medio de la precariedad."},{"id":"n05q2","prompt":"Según el texto de hoy, ¿de dónde vienen el buey y el burro de nuestros pesebres?","options":["Del relato de Lucas, que los sitúa junto al pesebre","Del Evangelio de Mateo, junto con los magos","De Isaías 9, el anuncio del Príncipe de la paz","De la tradición, inspirada en Isaías 1,3"],"correctIndex":3,"explanation":"Los Evangelios no los mencionan. La tradición se inspiró en Isaías 1,3 (el buey conoce a su dueño y el asno el pesebre de su amo) y los pone como los que sí hicieron sitio."},{"id":"n05q3","prompt":"Llega a tu grupo una familia migrante. Según la reflexión de hoy, ¿qué significa «organizar la hospitalidad»?","options":["Explicar a los demás lo que esa familia necesita, para ahorrarle el mal rato","Preguntarles qué necesitan, qué desean y qué pueden aportar, sin invadir su intimidad","Reunir donaciones antes de conocerlos, para tener todo listo","Pedirles sus datos y su historia para saber cómo ayudarlos"],"correctIndex":1,"explanation":"El carisma vicentino organiza la hospitalidad preguntando a quien llega qué necesita, qué desea y qué puede aportar, sin hablar por él ni invadir su intimidad."}]'::jsonb, true)
+ON CONFLICT ("id") DO NOTHING;
+
+INSERT INTO "fiesta_days" ("id", "fiestaId", "dayNumber", "date", "label", "title", "piece", "pieceName", "layerImage",
+  "theme", "prayer", "purpose", "source", "questions", "published") VALUES (
+  'c0a5e5a0-2026-4000-8000-000000000206', 'c0a5e5a0-2026-4000-8000-0000000000aa', 6, '2026-12-21', 'Día 6 · Compartir', 'Los pobres también tienen nombre', 'capa-6-pastores', 'Los pastores',
+  '/fiestas/navidad/6-pastores.svg',
+  '¿Sabes cómo se llama la señora que vende en la esquina de tu casa? ¿O el guardia de tu colegio, o el señor que recoge la basura en tu barrio? A veces pasamos junto a las mismas personas cada día sin saber su nombre.
+
+El signo de hoy
+
+Ten un pan para compartir al final (no como gesto sacramental, y con una alternativa si alguien tiene alergias). Hoy ganas a los pastores: los primeros en recibir la gran noticia.
+
+La Palabra de hoy
+
+Unos pastores trabajan de noche cuidando su rebaño. De pronto, un ángel del Señor los envuelve en luz y les dice que no tengan miedo: trae una noticia de gran alegría para todo el pueblo. Les ha nacido un Salvador, y la señal será un niño envuelto en pañales y acostado en un pesebre (Lc 2,8-12). Dios no les pidió riqueza, prestigio ni estudios. Su predilección por los pequeños no excluye a nadie: empieza donde otros suelen olvidar.
+
+Lo que nos dice el Papa León XIV
+
+El Papa une la justicia social con el seguimiento de Jesús (Magnifica Humanitas 77) y recuerda que la comunión eucarística nos compromete con quienes sufren pobreza y exclusión.
+
+Como vicentinos
+
+En Navidad abundan las campañas de víveres y regalos, y son necesarias cuando responden a necesidades reales. Pero existe la solidaridad apurada: entregar, tomar la foto e irse, sin conocer a nadie. El hambre de una familia no siempre se resuelve con una funda de víveres. En Châtillon, san Vicente comprendió que la generosidad necesitaba organizarse para no agotarse en un solo día: la caridad afectiva tiene que volverse efectiva. Quien recibe ayuda no es un objeto de nuestra bondad: es un hermano, con nombre e historia.
+
+Frase para guardar en el corazón: Quien recibe ayuda no es un objeto de nuestra bondad: es un hermano.
+
+¿Tu forma de ayudar se parece más a una foto o a una amistad?
+
+[[mas]]
+
+Dinámica para jóvenes: De la ayuda al cambio. Presenten una familia inventada con ingresos inestables y dibujen un árbol: raíces (posibles causas), tronco (la situación) y ramas (consecuencias), separando lo que saben de lo que habría que preguntar. Propongan una respuesta inmediata y otra de acompañamiento a largo plazo, sin culpar a la familia de su pobreza, y elijan una acción que realmente puedan sostener.
+
+Para compartir en grupo: ¿Qué diferencia hay entre entregar un regalo y acompañar? ¿Cómo evitar que la solidaridad se convierta en exhibición?',
+  'Jesús, evangelizador de los pobres, haznos sensibles a las necesidades de nuestros hermanos. Que nuestra caridad sea generosa, organizada y perseverante; que aprendamos de quienes sufren y trabajemos por una vida digna para todos. Amén.',
+  'Aprende hoy el nombre de alguien que te sirve cada día y casi nadie mira (quien limpia, el guardia, quien vende en la esquina) y salúdalo por su nombre; y si ayudas en una campaña, no fotografíes ni publiques a quienes reciben.', 'Lucas 2,8-12 · Novena «Dios se hizo humano», Corazón de Paúl',
+  '[{"id":"n06q1","prompt":"Según la reflexión de hoy, la predilección de Dios por los pequeños…","options":["significa que Dios ama a los pobres en lugar de a los ricos","no excluye a nadie: empieza allí donde otros suelen olvidar","exige hacerse pobre para poder encontrarse con Jesús","pide que los pastores dejen su trabajo para seguirlo"],"correctIndex":1,"explanation":"El texto dice que esa predilección no excluye a nadie: empieza donde otros suelen olvidar. A los pastores, Dios no les pidió riqueza, prestigio ni estudios."},{"id":"n06q2","type":"truefalse","prompt":"Según el texto de hoy, las campañas de víveres y regalos de Navidad no son necesarias, porque son solidaridad apurada.","options":["Verdadero","Falso"],"correctIndex":1,"explanation":"Falso. El texto dice que son necesarias cuando responden a necesidades reales; lo que critica es entregar, tomar la foto e irse sin conocer a nadie."},{"id":"n06q3","prompt":"Según el texto, ¿qué frase resume lo que san Vicente comprendió en Châtillon?","options":["Los pobres son nuestros amos y señores","El amor es inventivo hasta el infinito","La caridad afectiva tiene que volverse efectiva","Hay que dar la vuelta a la medalla"],"correctIndex":2,"explanation":"En Châtillon, san Vicente vio que la generosidad necesitaba organizarse para no agotarse en un solo día: la caridad afectiva tiene que volverse efectiva."}]'::jsonb, true)
+ON CONFLICT ("id") DO NOTHING;
+
+INSERT INTO "fiesta_days" ("id", "fiestaId", "dayNumber", "date", "label", "title", "piece", "pieceName", "layerImage",
+  "theme", "prayer", "purpose", "source", "questions", "published") VALUES (
+  'c0a5e5a0-2026-4000-8000-000000000207', 'c0a5e5a0-2026-4000-8000-0000000000aa', 7, '2026-12-22', 'Día 7 · Reconciliar', 'Desarmar las palabras, reconstruir la paz', 'capa-7-angel', 'El ángel',
+  '/fiestas/navidad/7-angel.svg',
+  'Un estudio del MIT publicado en 2018 encontró que, en Twitter, las noticias falsas llegaban más lejos y más rápido que las verdaderas. Un rumor corre más que la verdad, y casi siempre empieza con un «reenviar».
+
+El signo de hoy
+
+Pon junto al pesebre una rama de olivo o de una planta de tu tierra, y guarda un momento de silencio por las víctimas de la violencia. Hoy ganas al ángel, que en Belén cantó: «Gloria a Dios en el cielo, y en la tierra paz a los hombres que ama el Señor» (Lc 2,14).
+
+La Palabra de hoy
+
+Isaías anuncia: «El pueblo que caminaba en tinieblas vio una gran luz», y habla de un niño que nos ha nacido y que se llamará «Príncipe de la paz» (Is 9,1-6). En algunas Biblias, como la que usa la novena, estos versículos se numeran 9,2 y 9,6. Esa esperanza no borra el sufrimiento, pero proclama que Dios no abandona a su pueblo. En Jesús reconocemos a quien viene a reconciliarnos con el Padre y a empezar un Reino de justicia y de paz.
+
+Lo que nos dice el Papa León XIV
+
+El Papa nos pide: «Desarmemos las palabras» (Magnifica Humanitas 214). La paz exige revisar cómo hablamos, defender la justicia y reconocer el sufrimiento de las víctimas.
+
+Como vicentinos
+
+En casa y en el grupo también hay pequeñas guerras: un comentario hiriente, una burla que se repite, un mensaje que reenviamos sin comprobar, una discusión donde solo importa ganar. A veces llamamos sinceridad a la crueldad. La mansedumbre, una virtud muy querida por san Vicente, no es debilidad: es fuerza interior para actuar sin odio y defender al vulnerable. Y la paz cristiana pide verdad y reparación, pero nunca obliga a una víctima a volver a un lugar inseguro.
+
+Frase para guardar en el corazón: Antes de publicar o responder, pregúntate si tus palabras sirven a la verdad y al bien.
+
+¿Qué mensaje, comentario o chiste no deberías reenviar hoy?
+
+[[mas]]
+
+Dinámica para jóvenes: Antes de reenviar. Simulen un chat donde circula un rumor inventado y decidan en equipos qué hacer antes de reenviar: detenerse, verificar, proteger la privacidad y apoyar a la persona afectada. Practiquen una respuesta firme que no humille e identifiquen cuándo hay que acudir a un adulto o a una autoridad. Cierren con tres acuerdos de comunicación respetuosa para su grupo y sus redes.
+
+Para compartir en grupo: ¿Cómo reaccionamos ante rumores o burlas? ¿Cómo defender la verdad sin reproducir la violencia?',
+  'Príncipe de la Paz, transforma nuestras palabras y nuestros gestos. Danos mansedumbre para actuar sin odio, fortaleza para defender al que sufre y sabiduría para buscar la justicia. Que nuestras comunidades sean lugares seguros de encuentro. Amén.',
+  'Ponte hoy un filtro: antes de reenviar, comentar o responder, pregúntate si es verdad, si es necesario y si hace bien; si en tu grupo circula una burla, no la sigas, y si alguien corre peligro, avisa a un adulto de confianza.', 'Isaías 9,1-6 · Lucas 2,13-14 · Novena «Dios se hizo humano», Corazón de Paúl',
+  '[{"id":"n07q1","type":"truefalse","prompt":"Según el texto de hoy, la paz cristiana pide verdad y reparación; por eso la víctima debe volver a encontrarse con quien le hizo daño y reconciliarse cuanto antes.","options":["Verdadero","Falso"],"correctIndex":1,"explanation":"Falso. El texto dice que la paz cristiana pide verdad y reparación, pero nunca obliga a una víctima a volver a un lugar inseguro. La protección va primero."},{"id":"n07q2","prompt":"Según la reflexión, ¿qué es la mansedumbre, la virtud tan querida por san Vicente?","options":["Callar ante una injusticia para no crear conflictos","Fuerza interior para actuar sin odio y defender al vulnerable","Decir siempre lo que uno piensa, aunque hiera, por sinceridad","Evitar los temas difíciles para cuidar la paz del grupo"],"correctIndex":1,"explanation":"La mansedumbre no es debilidad: es fuerza interior para actuar sin odio y defender al vulnerable. Y el texto advierte que a veces llamamos sinceridad a la crueldad."},{"id":"n07q3","prompt":"¿Qué dice el texto de hoy sobre la luz que anuncia Isaías al pueblo que caminaba en tinieblas?","options":["Que borra de una vez el sufrimiento del pueblo","Que solo llegará al final de los tiempos","Que no borra el sufrimiento, pero proclama que Dios no abandona a su pueblo","Que estaba reservada a quienes ya vivían en paz"],"correctIndex":2,"explanation":"La esperanza de Isaías no niega el dolor: proclama que Dios no abandona a su pueblo. En Jesús, el Príncipe de la paz, reconocemos a quien viene a reconciliarnos."}]'::jsonb, true)
+ON CONFLICT ("id") DO NOTHING;
+
+INSERT INTO "fiesta_days" ("id", "fiestaId", "dayNumber", "date", "label", "title", "piece", "pieceName", "layerImage",
+  "theme", "prayer", "purpose", "source", "questions", "published") VALUES (
+  'c0a5e5a0-2026-4000-8000-000000000208', 'c0a5e5a0-2026-4000-8000-0000000000aa', 8, '2026-12-23', 'Día 8 · Construir', 'Construir un mundo que tenga corazón', 'capa-8-jose', 'San José',
+  '/fiestas/navidad/8-jose.svg',
+  '¿Sabías que la palabra griega que el Evangelio usa para el oficio de José, téktōn, no significa solo «carpintero»? Puede referirse a un artesano o constructor que trabajaba la madera, la piedra o ambas.
+
+El signo de hoy
+
+Coloca junto al pesebre las herramientas de san José, reales o dibujadas (si son reales, lejos del alcance de los niños). Hoy ganas a san José: el trabajador de Nazaret, en cuyo hogar y taller creció Jesús.
+
+La Palabra de hoy
+
+Jesús vuelve a Nazaret y enseña en la sinagoga. Sus vecinos se asombran, pero enseguida desconfían: «¿No es este el hijo del carpintero?» (Mt 13,55). Conocen a su madre y a sus parientes, y no imaginan que Dios pueda hablarles desde una historia tan cotidiana. Por su falta de fe, Jesús hizo allí pocos milagros. Nazaret nos revela la dignidad de lo de cada día: cultivar, cocinar, estudiar, construir, cuidar un hogar.
+
+Lo que nos dice el Papa León XIV
+
+El Papa recuerda la «protección de los trabajadores» (Magnifica Humanitas 148) y pide orientar las decisiones tecnológicas y económicas hacia la justicia.
+
+Como vicentinos
+
+La inteligencia artificial y otras herramientas pueden ayudar a aprender, comunicarse y trabajar, pero también pueden aumentar desigualdades y dejar fuera a quien no tiene acceso. La pregunta cristiana no es solo qué puede hacer una tecnología, sino a quién sirve y quién responde por su uso. San Vicente y santa Luisa supieron reunir talentos distintos para responder a las necesidades de su tiempo; por algo san Vicente decía: «El amor es inventivo hasta el infinito». Pon lo que sabes al servicio de quien no domina un dispositivo, sin decidir por él y respetando su privacidad.
+
+Frase para guardar en el corazón: La eficiencia no puede convertirse en medida del valor de una persona.
+
+¿Qué sabes hacer tú que podría hacerle la vida más fácil a alguien esta semana?
+
+[[mas]]
+
+Dinámica para jóvenes: Tecnología al servicio de todos. Elijan una necesidad real y sencilla, como explicar los horarios de la parroquia o enseñar a usar una función del celular, y diseñen un tutorial breve con información comprobada. Si usan inteligencia artificial, revisen lo que produce y no introduzcan datos privados; hagan también una versión en papel para quien no tiene internet y pruébenla con una persona voluntaria.
+
+Para compartir en grupo: ¿Cuándo una tecnología puede excluir a alguien? ¿Cómo distinguir eficiencia de verdadero servicio?',
+  'Jesús de Nazaret, bendice a quienes trabajan y a quienes buscan un empleo digno. Enséñanos a usar con sabiduría nuestras herramientas, a compartir los dones recibidos y a construir una sociedad donde nadie sea descartado. Amén.',
+  'Ayuda hoy a un familiar o vecino mayor con algo que sabes hacer (una función del celular, un trámite en línea, una tarea escolar de un hermano), enseñándole paso a paso sin hacerlo por él y sin pedirle sus contraseñas.', 'Mateo 13,54-58 · Novena «Dios se hizo humano», Corazón de Paúl',
+  '[{"id":"n08q1","prompt":"Según el texto de hoy, ¿por qué Jesús hizo pocos milagros en Nazaret?","options":["Porque sus vecinos no lo dejaron enseñar en la sinagoga","Por la falta de fe de quienes no imaginaban que Dios les hablara desde algo tan cotidiano","Porque quería mantener oculta su identidad hasta la Pascua","Porque prefería enseñar antes que hacer milagros"],"correctIndex":1,"explanation":"Sus vecinos lo conocían como «el hijo del carpintero» y no imaginaban que Dios pudiera hablarles desde una historia tan cotidiana. Por su falta de fe, hizo allí pocos milagros."},{"id":"n08q2","type":"truefalse","prompt":"Según la reflexión de hoy, ante una tecnología la pregunta cristiana no es solo qué puede hacer, sino a quién sirve y quién responde por su uso.","options":["Verdadero","Falso"],"correctIndex":0,"explanation":"Verdadero. Por eso la frase del día dice que la eficiencia no puede convertirse en medida del valor de una persona."},{"id":"n08q3","prompt":"Tu abuela te pide ayuda con un trámite en línea. Según lo leído hoy, ¿cómo ayudaría un vicentino?","options":["Acompañándola sin decidir por ella y respetando su privacidad","Haciéndolo con sus claves, para terminar más rápido","Recomendándole una aplicación de inteligencia artificial que lo haga sola","Pidiéndole todos sus datos para tenerlos guardados por si acaso"],"correctIndex":0,"explanation":"La reflexión invita a poner lo que sabes al servicio de quien no domina un dispositivo, sin decidir por él y respetando su privacidad."}]'::jsonb, true)
+ON CONFLICT ("id") DO NOTHING;
+
+INSERT INTO "fiesta_days" ("id", "fiestaId", "dayNumber", "date", "label", "title", "piece", "pieceName", "layerImage",
+  "theme", "prayer", "purpose", "source", "questions", "published") VALUES (
+  'c0a5e5a0-2026-4000-8000-000000000209', 'c0a5e5a0-2026-4000-8000-0000000000aa', 9, '2026-12-24', 'Día 9 · Amar', 'Y Dios puso su morada entre nosotros', 'capa-10-nino', 'El Niño Jesús',
+  '/fiestas/navidad/10-nino.svg',
+  '¿Sabías que, cuando san Juan escribe que el Verbo «habitó entre nosotros», usa un verbo griego que literalmente significa «puso su tienda» o «acampó»? Dios no vino de visita: armó su carpa en medio de nuestro barrio.
+
+El signo de hoy
+
+Hoy el signo es el mismo Niño Jesús. Reúne los ocho signos anteriores (el pesebre vacío, la silla, la manta, la lámpara, la puerta, el pan, la rama y las herramientas) y coloca con cariño su imagen en el pesebre. Es la figura que ganas hoy: el centro de todo.
+
+La Palabra de hoy
+
+Juan nos lleva al corazón de la Navidad: en el principio existía el Verbo, por él se hizo todo, y en él estaba la vida, la luz que brilla en las tinieblas. Y «el Verbo se hizo carne y habitó entre nosotros» (Jn 1,14). El Niño de Belén no es solo un símbolo de ternura: es el Hijo de Dios, verdadero Dios y verdadero hombre, que entra en nuestra historia para salvarnos del pecado y abrirnos el camino al Padre.
+
+Lo que nos dice el Papa León XIV
+
+El Papa enseña que la Encarnación y la Pascua son el fundamento de nuestra «unidad eclesial» (Magnifica Humanitas 234). La Eucaristía nos reúne en Cristo y nos envía al servicio de los pobres.
+
+Como vicentinos
+
+En estos nueve días miramos nuestra humanidad desde Jesús, y todo encuentra su centro en su amor. No nos salvamos por nuestras buenas obras: respondemos al regalo de la gracia con una vida que se hace caridad. San Vicente nos enseñó a reconocer a Cristo en los pobres. Y la misión no termina esta noche: si prometiste una ayuda, cúmplela; si aprendiste a escuchar, no vuelvas a la indiferencia.
+
+Frase para guardar en el corazón: Y el Verbo se hizo carne y habitó entre nosotros (Jn 1,14).
+
+¿Qué gesto de amor de esta novena quieres convertir en hábito?
+
+[[mas]]
+
+Dinámica para jóvenes: Lo que sigue en enero. Revisen los compromisos de la novena y escojan uno que puedan sostener durante cuatro semanas. Diseñen un plan sencillo (necesidad acordada con las personas, objetivo, acciones, responsables voluntarios y fecha de revisión) y decidan cómo sabrán si de verdad ayuda: preguntándoselo a quienes participan.
+
+Para compartir en grupo: ¿Qué hemos aprendido sobre el misterio de la Encarnación? ¿Cómo permanecer unidos a Cristo más allá de la Navidad?',
+  'Niño Jesús, Palabra eterna del Padre, gracias por habitar nuestra humanidad. Salva y renueva nuestros corazones; bendice nuestras familias y comunidades. Haz que, unidos a ti, llevemos la alegría del Evangelio a los pobres y vivamos una caridad que permanezca. Amén.',
+  'Antes de dormir, escribe en un papel el compromiso de esta novena que quieres mantener en enero (qué harás, con quién y cuándo lo revisarás) y déjalo junto a tu pesebre, cerca del Niño.', 'Juan 1,1-5.14 · Novena «Dios se hizo humano», Corazón de Paúl',
+  '[{"id":"n09q1","type":"truefalse","prompt":"Según el texto de hoy, el Papa enseña que la Encarnación y la Navidad son el fundamento de nuestra «unidad eclesial».","options":["Verdadero","Falso"],"correctIndex":1,"explanation":"Falso. El texto dice que son la Encarnación y la Pascua (Magnifica Humanitas 234). Y la Eucaristía nos reúne en Cristo y nos envía al servicio de los pobres."},{"id":"n09q2","prompt":"Según la reflexión, ¿qué relación hay entre la salvación y nuestras buenas obras?","options":["Las buenas obras nos ganan la salvación si son suficientes","Respondemos al regalo de la gracia con una vida que se hace caridad","Las obras no importan: basta con creer en el Niño","Primero hay que salvarse y después, si se puede, servir"],"correctIndex":1,"explanation":"El texto dice: no nos salvamos por nuestras buenas obras; respondemos al regalo de la gracia con una vida que se hace caridad."},{"id":"n09q3","prompt":"¿Qué subraya el dato de hoy sobre el verbo que Juan usa para «habitó» (literalmente «puso su tienda»)?","options":["Que Jesús vivió como nómada en el desierto","Que la presencia de Dios entre nosotros fue solo pasajera","Que Dios no vino de visita: puso su morada en medio de nosotros"],"correctIndex":2,"explanation":"El texto lo resume así: Dios no vino de visita, armó su carpa en medio de nuestro barrio. Por eso el título del día: Dios puso su morada entre nosotros."}]'::jsonb, true)
+ON CONFLICT ("id") DO NOTHING;
+
+INSERT INTO "fiesta_days" ("id", "fiestaId", "dayNumber", "date", "label", "title", "piece", "pieceName", "layerImage",
+  "theme", "prayer", "purpose", "source", "questions", "published") VALUES (
+  'c0a5e5a0-2026-4000-8000-000000000210', 'c0a5e5a0-2026-4000-8000-0000000000aa', 10, '2026-12-25', 'Día de Navidad', '¡Nació! Y la misión apenas comienza', 'capa-2-estrella', 'La estrella',
+  '/fiestas/navidad/2-estrella.svg',
+  '¿Sabías que la Navidad no termina hoy? La Iglesia la celebra durante ocho días como si fueran un solo gran día, la octava de Navidad, y el tiempo de Navidad sigue hasta la fiesta del Bautismo del Señor.
+
+La estrella de hoy
+
+Hoy ganas la estrella, que brilla sobre Belén. Ya está completo: el establo, María, el pesebre, las ovejas, el buey y el burro, los pastores, el ángel, José y el Niño. Pero la estrella no se queda quieta: guía a los magos de Oriente, que ya vienen en camino (Mt 2,1-2). La Iglesia celebra su llegada en la Epifanía, tradicionalmente el 6 de enero.
+
+La Palabra de hoy
+
+Lucas cuenta que, en Belén, un ángel anunció a unos pastores una gran alegría y una multitud del cielo alabó a Dios (Lc 2,13-14). Los pastores fueron de prisa, encontraron a María, a José y al niño acostado en el pesebre, y volvieron glorificando a Dios (Lc 2,15-20). Juan lo dice en una sola frase: el Verbo se hizo carne y habitó entre nosotros (Jn 1,14).
+
+Nueve verbos para llevar
+
+En esta novena aprendiste nueve verbos que Dios conjugó primero en Belén: ser humanos, escuchar, cuidar, acompañar, acoger, compartir, reconciliar, construir y amar. No son una lista para memorizar: son una forma de vivir.
+
+Como vicentinos
+
+San Vicente decía: «Amemos a Dios, hermanos míos, amemos a Dios, pero que sea a costa de nuestros brazos y con el sudor de nuestra frente». Por eso, hoy, entre la fiesta y los abrazos, elige un solo compromiso para enero: una visita que vas a repetir, una ayuda que vas a cumplir, alguien a quien vas a seguir escuchando. Mejor uno realista que diez olvidados. Que cuando desarmes el pesebre, quede algo armado en ti.
+
+Frase para guardar en el corazón: Hoy les ha nacido un Salvador, que es el Mesías, el Señor (Lc 2,11).
+
+¿Qué único compromiso vas a mantener vivo en enero?
+
+[[mas]]
+
+Dinámica para jóvenes: Pesebre con rostros. Reúnanse frente al pesebre terminado; cada uno señala la figura que más le habló estos días y dice en una frase por qué. Luego, en una hoja común, escriban el compromiso del grupo para enero: qué necesidad, con quién, quién se encarga y qué día lo revisarán.
+
+Para compartir en grupo: ¿Cuál de los nueve verbos de la novena te costó más vivir? ¿Qué compromiso vamos a sostener juntos en enero y cómo sabremos si realmente ayudó?',
+  'Niño Jesús, que naciste en Belén y quisiste compartir nuestra humanidad, gracias por quedarte con nosotros. Que la luz de tu estrella nos guíe hacia los pobres y hacia quienes viven solos. Haz que lo que aprendimos en esta novena no se apague con las fiestas, sino que se convierta en una caridad que permanezca. Amén.',
+  'Escribe hoy, en una sola frase, tu compromiso para enero (qué harás, con quién y cuándo) y cuéntaselo a alguien de confianza o a tu grupo para que te ayude a cumplirlo.', 'Lucas 2,1-20 · Juan 1,14 · Mateo 2,1-2 · inspirado en la Novena «Dios se hizo humano», Corazón de Paúl',
+  '[{"id":"n10q1","type":"truefalse","prompt":"Según el texto de hoy, la octava de Navidad son ocho días celebrados como un solo gran día, y con ella termina el tiempo de Navidad.","options":["Verdadero","Falso"],"correctIndex":1,"explanation":"Falso. El texto dice que, tras la octava, el tiempo de Navidad sigue hasta la fiesta del Bautismo del Señor."},{"id":"n10q2","prompt":"Según el texto, ¿por qué «la estrella no se queda quieta»?","options":["Porque anuncia que la novena ha terminado","Porque guía a los magos de Oriente, que ya vienen en camino","Porque señala a los pastores el camino de regreso","Porque representa los deseos para el año nuevo"],"correctIndex":1,"explanation":"La estrella guía a los magos (Mt 2,1-2), cuya llegada la Iglesia celebra en la Epifanía, tradicionalmente el 6 de enero."},{"id":"n10q3","prompt":"¿Qué propone la reflexión de hoy para enero?","options":["Elegir un solo compromiso realista: mejor uno que diez olvidados","Mantener a la vez los nueve compromisos de la novena","Esperar a la próxima Navidad para volver a servir","Repetir la novena una vez al mes"],"correctIndex":0,"explanation":"El texto invita a elegir un solo compromiso (una visita, una ayuda, alguien a quien seguir escuchando), porque la misión no concluye en Navidad."},{"id":"n10q4","prompt":"Hoy se cita a san Vicente: «…pero que sea a costa de nuestros brazos y con el sudor de nuestra frente». ¿Qué quiere decir en la reflexión?","options":["Que el trabajo manual vale más que la oración","Que solo quien trabaja duro merece el amor de Dios","Que la caridad vale más cuanto más cansa","Que el amor a Dios se demuestra en obras concretas de servicio"],"correctIndex":3,"explanation":"La reflexión usa la frase para pasar del sentimiento a la acción: por eso propone elegir un compromiso concreto para enero."}]'::jsonb, true)
 ON CONFLICT ("id") DO NOTHING;
 
