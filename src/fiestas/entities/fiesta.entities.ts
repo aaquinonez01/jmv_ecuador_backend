@@ -16,8 +16,18 @@ import {
 // una fiesta tiene uno o varios días (novena, triduo o solo el día), cada día
 // con su tema, preguntas y propósito, y un mural de fotos por comunidad.
 
+/**
+ * Tipos de pregunta: opción múltiple (choice), verdadero/falso, completar la
+ * frase (fill: el enunciado lleva ___) y ordenar (order: las opciones se guardan
+ * en el orden correcto y la web las muestra desordenadas).
+ */
+export const QUESTION_TYPES = ['choice', 'truefalse', 'fill', 'order'] as const;
+export type QuestionType = (typeof QUESTION_TYPES)[number];
+
 export interface FiestaQuestion {
   id: string;
+  /** Si falta, es opción múltiple */
+  type?: QuestionType;
   prompt: string;
   options: string[];
   correctIndex: number;
@@ -37,9 +47,32 @@ export type PhotoStatus = (typeof PHOTO_STATUS)[number];
  * Qué se va armando al completar los días:
  * - medal: la Medalla Milagrosa dibujada en la web
  * - layers: una imagen base y, encima, una capa por cada día completado
+ * - path: un camino tipo mapa (p. ej. Cuaresma), con zonas y objetos que se ganan
  */
-export const SYMBOL_KINDS = ['medal', 'layers'] as const;
+export const SYMBOL_KINDS = ['medal', 'layers', 'path'] as const;
 export type SymbolKind = (typeof SYMBOL_KINDS)[number];
+
+/** Tipo de día en un camino: los especiales dan más puntos y piden foto */
+export const DAY_TYPES = [
+  'normal',
+  'ceniza',
+  'viacrucis',
+  'oasis',
+  'meta',
+] as const;
+export type DayType = (typeof DAY_TYPES)[number];
+/**
+ * Días con fotos en un camino: los viernes de Vía Crucis y los domingos (oasis y meta).
+ * Ese día cada joven puede subir su foto y el responsable las de su comunidad.
+ */
+export const PHOTO_DAY_TYPES: readonly DayType[] = [
+  'viacrucis',
+  'oasis',
+  'meta',
+];
+
+export const PHOTO_KINDS = ['community', 'member'] as const;
+export type PhotoKind = (typeof PHOTO_KINDS)[number];
 
 export const REACTIONS = ['pray', 'heart', 'fire'] as const;
 export type Reaction = (typeof REACTIONS)[number];
@@ -109,6 +142,14 @@ export class Fiesta {
 
   @Column({ type: 'text', nullable: true })
   piecesWord?: string | null;
+
+  /** Los días se recorren en orden: no se entra a uno sin completar los anteriores */
+  @Column({ type: 'boolean', default: false })
+  sequential!: boolean;
+
+  /** El admin abrió todos los días aunque no haya llegado su fecha */
+  @Column({ type: 'boolean', default: false })
+  openAll!: boolean;
 
   @OneToMany(() => FiestaDay, (d) => d.fiesta)
   days?: FiestaDay[];
@@ -185,6 +226,33 @@ export class FiestaDay {
   @Column({ type: 'boolean', default: false })
   published!: boolean;
 
+  /** El admin abrió este día antes de su fecha */
+  @Column({ type: 'boolean', default: false })
+  openNow!: boolean;
+
+  /** Camino: zona del mapa a la que pertenece ("desierto", "monte"…) */
+  @Column({ type: 'varchar', length: 20, nullable: true })
+  stage?: string | null;
+
+  @Column({ type: 'varchar', length: 12, default: 'normal' })
+  dayType!: DayType;
+
+  /** Pregunta para el diario personal (privado) al rezar */
+  @Column({ type: 'text', nullable: true })
+  journalPrompt?: string | null;
+
+  /** «Lo que viene»: anuncia el día siguiente */
+  @Column({ type: 'text', nullable: true })
+  teaser?: string | null;
+
+  /** Emoji del objeto que se gana este día (camino) */
+  @Column({ type: 'varchar', length: 16, nullable: true })
+  pieceIcon?: string | null;
+
+  /** Reto de foto de los días especiales */
+  @Column({ type: 'text', nullable: true })
+  photoChallenge?: string | null;
+
   @UpdateDateColumn()
   updatedAt!: Date;
 }
@@ -203,9 +271,12 @@ export class FiestaEntry {
   @ManyToOne(() => User, { nullable: false, onDelete: 'CASCADE' })
   user!: User;
 
-  /** Índice elegido por pregunta; null = aún no respondió */
+  /**
+   * Respuesta por pregunta: el índice elegido o, en las de ordenar, los textos en
+   * el orden que eligió. null = aún no respondió
+   */
   @Column({ type: 'jsonb', nullable: true })
-  answers?: number[] | null;
+  answers?: (number | string[])[] | null;
 
   /** Qué preguntas respondió (ids), en el mismo orden que `answers` */
   @Column({ type: 'jsonb', nullable: true })
@@ -230,7 +301,22 @@ export class FiestaEntry {
   @Column({ type: 'timestamptz', nullable: true })
   purposeAt?: Date | null;
 
-  /** Puntos ganados en este día (preguntas + bono + propósito) */
+  /** Rezó la oración del día (estrella de orar) */
+  @Column({ type: 'boolean', default: false })
+  prayerDone!: boolean;
+
+  @Column({ type: 'timestamptz', nullable: true })
+  prayerAt?: Date | null;
+
+  /** Su diario del día: solo lo ve la persona */
+  @Column({ type: 'text', nullable: true })
+  journal?: string | null;
+
+  /** Ya ganó los puntos de la foto del día especial */
+  @Column({ type: 'boolean', default: false })
+  photoDone!: boolean;
+
+  /** Puntos ganados en este día (preguntas + bono + propósito + oración + foto) */
   @Column({ type: 'int', default: 0 })
   points!: number;
 
@@ -266,6 +352,10 @@ export class FiestaPhoto {
 
   @Column({ type: 'varchar', length: 10, default: 'pending' })
   status!: PhotoStatus;
+
+  /** community: la sube el responsable; member: la de cada joven en un oasis */
+  @Column({ type: 'varchar', length: 10, default: 'community' })
+  kind!: PhotoKind;
 
   /** Elegida por el equipo para el recuerdo de la portada */
   @Column({ type: 'boolean', default: false })

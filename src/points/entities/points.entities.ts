@@ -19,6 +19,8 @@ export const POINT_REASONS = [
   'training',
   'fiesta',
   'fiesta_proposito',
+  'fiesta_oracion',
+  'fiesta_foto',
 ] as const;
 export type PointReason = (typeof POINT_REASONS)[number];
 

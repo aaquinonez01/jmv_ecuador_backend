@@ -22,6 +22,7 @@ import {
   CreateDayDto,
   CreateFiestaDto,
   LeadsQueryDto,
+  PrayerDto,
   UpdateDayDto,
   UpdateFiestaDto,
 } from './dto/fiesta.dto';
@@ -33,6 +34,7 @@ import {
   FiestaMode,
   FiestaPhoto,
   FiestaQuestion,
+  PHOTO_DAY_TYPES,
   PhotoStatus,
   Reaction,
   REACTIONS,
@@ -48,7 +50,54 @@ const DEFAULT_RULES = {
   fiesta_proposito: 5,
   fiesta_mural: 20,
   fiesta_recuerdo: 10,
+  fiesta_oracion: 5,
+  fiesta_foto_oasis: 15,
+  fiesta_oasis_multiplicador: 2,
 };
+
+/** Días que valen más (oasis de los domingos y la meta) */
+const BIG_DAYS = ['oasis', 'meta'];
+
+/** Una pregunta de ordenar se acierta si el orden elegido es el guardado */
+function isCorrect(q: FiestaQuestion, answer: unknown): boolean {
+  if (q.type === 'order')
+    return (
+      Array.isArray(answer) &&
+      answer.length === q.options.length &&
+      answer.every((t, i) => t === q.options[i])
+    );
+  return answer === q.correctIndex;
+}
+
+/** La respuesta tiene la forma que pide su pregunta */
+function validAnswer(q: FiestaQuestion, answer: unknown): boolean {
+  if (q.type === 'order')
+    return (
+      Array.isArray(answer) &&
+      answer.length === q.options.length &&
+      answer.every((t) => typeof t === 'string') &&
+      new Set(answer).size === q.options.length &&
+      answer.every((t) => q.options.includes(t))
+    );
+  return (
+    Number.isInteger(answer) &&
+    (answer as number) >= 0 &&
+    (answer as number) < q.options.length
+  );
+}
+
+/** Desordena una copia (para las preguntas de ordenar; nunca queda igual si se puede) */
+function shuffled<T>(items: T[]): T[] {
+  const out = [...items];
+  for (let tries = 0; tries < 5; tries++) {
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    if (out.some((x, i) => x !== items[i])) break;
+  }
+  return out;
+}
 
 /** Fecha de hoy en Ecuador (AAAA-MM-DD) */
 export function todayEc(): string {
@@ -143,6 +192,13 @@ export class FiestasService {
       proposito: values.fiesta_proposito ?? DEFAULT_RULES.fiesta_proposito,
       mural: values.fiesta_mural ?? DEFAULT_RULES.fiesta_mural,
       recuerdo: values.fiesta_recuerdo ?? DEFAULT_RULES.fiesta_recuerdo,
+      oracion: values.fiesta_oracion ?? DEFAULT_RULES.fiesta_oracion,
+      fotoOasis: values.fiesta_foto_oasis ?? DEFAULT_RULES.fiesta_foto_oasis,
+      oasisMult: Math.max(
+        1,
+        values.fiesta_oasis_multiplicador ??
+          DEFAULT_RULES.fiesta_oasis_multiplicador,
+      ),
     };
   }
 
@@ -183,7 +239,10 @@ export class FiestasService {
     // Novena / triduo / solo el día: solo en fiestas con novena
     const usesModes = fiesta.symbolKind === 'medal';
     const mode = row?.mode ?? null;
-    const allowed = sorted.filter((_, i) => {
+    const allowed = sorted.filter((d, i) => {
+      // Camino: solo los días con fotos (viernes de Vía Crucis y domingos)
+      if (fiesta.symbolKind === 'path')
+        return PHOTO_DAY_TYPES.includes(d.dayType);
       if (!usesModes || mode === 'novena') return true;
       if (mode === 'triduo') return i >= feastIdx - 3;
       if (mode === 'dia') return i === feastIdx;
@@ -202,7 +261,10 @@ export class FiestasService {
     let open: FiestaDay[];
     if (fiesta.earlyPhotos) open = sorted;
     else if (specialUntil || !hasHours)
-      open = allowed.filter((d) => d.date <= today);
+      // También los días que el admin abrió antes de su fecha
+      open = allowed.filter(
+        (d) => d.date <= today || d.openNow || fiesta.openAll,
+      );
     else
       open = allowed.filter(
         (d) => d.date === today && hour >= from && hour < to,
@@ -235,9 +297,67 @@ export class FiestasService {
     };
   }
 
-  private dayState(day: FiestaDay, today: string): DayState {
-    if (day.date > today) return 'locked';
+  /** Bloqueado hasta su fecha, salvo que el admin lo abra antes (el día o toda la fiesta) */
+  private dayState(day: FiestaDay, today: string, fiesta: Fiesta): DayState {
+    if (day.date > today && !day.openNow && !fiesta.openAll) return 'locked';
     return day.published ? 'open' : 'soon';
+  }
+
+  /** Completar un día = responder sus preguntas (o, si no tiene, rezar o cumplir el propósito) */
+  private isCompleted(
+    day: FiestaDay,
+    entry?: { answered: boolean; prayerDone: boolean; purposeDone: boolean },
+  ) {
+    if (!entry) return false;
+    if (this.activeQuestions(day).length > 0) return entry.answered;
+    return entry.answered || entry.prayerDone || entry.purposeDone;
+  }
+
+  /** Qué días completó una persona en esta fiesta */
+  private async completedDays(fiestaId: string, userId: string) {
+    const days = await this.days.find({ where: { fiesta: { id: fiestaId } } });
+    const rows: {
+      dayId: string;
+      answered: boolean;
+      prayerDone: boolean;
+      purposeDone: boolean;
+    }[] = await this.dataSource.query(
+      `SELECT e."dayId", (e.answers IS NOT NULL) AS answered, e."prayerDone", e."purposeDone"
+         FROM fiesta_entries e JOIN fiesta_days d ON d.id = e."dayId"
+        WHERE d."fiestaId" = $1 AND e."userId" = $2`,
+      [fiestaId, userId],
+    );
+    const byDay = new Map(rows.map((r) => [r.dayId, r]));
+    return new Set(
+      days
+        .filter((d) => this.isCompleted(d, byDay.get(d.id)))
+        .map((d) => d.dayNumber),
+    );
+  }
+
+  /**
+   * Camino en orden: no se avanza en un día sin haber completado los anteriores.
+   * Los administradores (preview) pueden entrar a cualquiera para probar.
+   */
+  private async assertReachable(
+    fiesta: Fiesta,
+    day: FiestaDay,
+    userId: string,
+    preview: boolean,
+  ) {
+    if (!fiesta.sequential || preview) return;
+    const done = await this.completedDays(fiesta.id, userId);
+    const before = await this.days.find({
+      where: { fiesta: { id: fiesta.id } },
+      order: { dayNumber: 'ASC' },
+    });
+    const missing = before.find(
+      (d) => d.dayNumber < day.dayNumber && !done.has(d.dayNumber),
+    );
+    if (missing)
+      throw new ForbiddenException(
+        `Primero completa el ${missing.label.toLowerCase()} del camino.`,
+      );
   }
 
   /**
@@ -251,7 +371,7 @@ export class FiestasService {
     });
     if (!day) throw new NotFoundException('Este día no existe.');
     if (preview) return { fiesta, day };
-    const state = this.dayState(day, todayEc());
+    const state = this.dayState(day, todayEc(), fiesta);
     if (state === 'locked')
       throw new ForbiddenException('Este día todavía no empieza.');
     if (state === 'soon')
@@ -304,14 +424,14 @@ export class FiestasService {
 
   /** Las preguntas que respondió una persona, alineadas con sus respuestas */
   private answeredQuestions(day: FiestaDay, entry: FiestaEntry) {
-    const all = (entry.answers ?? []).map((yours, i) => ({
+    const all = (entry.answers ?? []).map((yours: number | string[], i) => ({
       yours,
       q: entry.questionIds?.length
         ? day.questions.find((x) => x.id === entry.questionIds![i])
         : day.questions[i],
     }));
     return all.filter(
-      (x): x is { yours: number; q: FiestaQuestion } => Boolean(x.q),
+      (x): x is { yours: number | string[]; q: FiestaQuestion } => Boolean(x.q),
     );
   }
 
@@ -322,8 +442,12 @@ export class FiestasService {
       points: entry.points,
       onTime: entry.onTime,
       purposeDone: entry.purposeDone,
+      prayerDone: entry.prayerDone,
+      journal: entry.journal ?? null,
+      photoDone: entry.photoDone,
       questions: this.answeredQuestions(day, entry).map(({ q, yours }) => ({
         id: q.id,
+        type: q.type ?? 'choice',
         prompt: q.prompt,
         options: q.options,
         correctIndex: q.correctIndex,
@@ -363,19 +487,23 @@ export class FiestasService {
       intro: fiesta.intro ?? null,
       feastDate: fiesta.feastDate,
       recapPublic: Boolean(fiesta.recapPublic),
+      sequential: Boolean(fiesta.sequential),
       symbol: this.symbolView(fiesta),
       today,
       participants,
       comunidades,
       days: days.map((d) => {
-        const state = this.dayState(d, today);
+        const state = this.dayState(d, today, fiesta);
         return {
           dayNumber: d.dayNumber,
           label: d.label,
           date: d.date,
           piece: d.piece,
           pieceName: d.pieceName ?? null,
+          pieceIcon: d.pieceIcon ?? null,
           layerImage: d.layerImage ?? null,
+          stage: d.stage ?? null,
+          dayType: d.dayType ?? 'normal',
           state,
           isToday: d.date === today,
           title: state === 'open' ? d.title : null,
@@ -402,10 +530,19 @@ export class FiestasService {
       prayer: day.prayer ?? null,
       purpose: day.purpose ?? null,
       source: day.source ?? null,
+      pieceIcon: day.pieceIcon ?? null,
+      stage: day.stage ?? null,
+      dayType: day.dayType ?? 'normal',
+      journalPrompt: day.journalPrompt ?? null,
+      teaser: day.teaser ?? null,
+      photoChallenge: day.photoChallenge ?? null,
+      photoDay: PHOTO_DAY_TYPES.includes(day.dayType),
       questions: this.drawQuestions(day).map((q) => ({
         id: q.id,
+        type: q.type ?? 'choice',
         prompt: q.prompt,
-        options: q.options,
+        // Las de ordenar llegan desordenadas: la respuesta es el orden de los textos
+        options: q.type === 'order' ? shuffled(q.options) : q.options,
       })),
     };
   }
@@ -420,10 +557,12 @@ export class FiestasService {
       correct: number;
       total: number;
       purposeDone: boolean;
+      prayerDone: boolean;
+      photoDone: boolean;
       points: number;
     }[] = await this.dataSource.query(
       `SELECT d."dayNumber", (e.answers IS NOT NULL) AS answered, e.correct, e.total,
-              e."purposeDone", e.points
+              e."purposeDone", e."prayerDone", e."photoDone", e.points
          FROM fiesta_entries e
          JOIN fiesta_days d ON d.id = e."dayId"
         WHERE d."fiestaId" = $1 AND e."userId" = $2
@@ -448,6 +587,10 @@ export class FiestasService {
       mode: mode?.mode ?? null,
       totalPoints: rows.reduce((a, r) => a + r.points, 0),
       days: rows,
+      // Días completados (lo que cuenta para avanzar en un camino en orden)
+      completed: [...(await this.completedDays(fiesta.id, userId))].sort(
+        (a, b) => a - b,
+      ),
     };
   }
 
@@ -459,6 +602,7 @@ export class FiestasService {
     preview = false,
   ) {
     const { fiesta, day } = await this.openDay(slug, n, preview);
+    await this.assertReachable(fiesta, day, userId, preview);
     const active = this.activeQuestions(day);
     if (active.length === 0)
       throw new BadRequestException('Este día no tiene preguntas.');
@@ -480,16 +624,22 @@ export class FiestasService {
         );
       asked = found;
     }
-    if (dto.answers.length !== asked.length)
+    if (
+      dto.answers.length !== asked.length ||
+      asked.some((q, i) => !validAnswer(q, dto.answers[i]))
+    )
       throw new BadRequestException('Responde todas las preguntas.');
 
     const rules = await this.rules();
     const correct = asked.reduce(
-      (a, q, i) => a + (dto.answers[i] === q.correctIndex ? 1 : 0),
+      (a, q, i) => a + (isCorrect(q, dto.answers[i]) ? 1 : 0),
       0,
     );
-    const onTime = day.date === todayEc();
-    const earned = correct * rules.pregunta + (onTime ? rules.aTiempo : 0);
+    // A tiempo: el mismo día, o cualquier día antes de su fecha si el admin lo abrió antes
+    const onTime = day.date >= todayEc();
+    const mult = BIG_DAYS.includes(day.dayType) ? rules.oasisMult : 1;
+    const earned =
+      correct * rules.pregunta * mult + (onTime ? rules.aTiempo : 0);
 
     const entry = await this.dataSource.transaction(async (m) => {
       await m.query(
@@ -545,16 +695,206 @@ export class FiestasService {
     const entry = await this.entries.findOne({
       where: { day: { id: day.id }, user: { id: userId } },
     });
-    if (!entry) return { answered: false, purposeDone: false };
+    const myPhoto = await this.myDayPhoto(day.id, userId);
+    if (!entry)
+      return {
+        answered: false,
+        purposeDone: false,
+        prayerDone: false,
+        journal: null,
+        photoDone: false,
+        myPhoto,
+      };
     if (!entry.answers)
-      return { answered: false, purposeDone: entry.purposeDone };
-    return { answered: true, ...this.resultView(day, entry) };
+      return {
+        answered: false,
+        purposeDone: entry.purposeDone,
+        prayerDone: entry.prayerDone,
+        journal: entry.journal ?? null,
+        photoDone: entry.photoDone,
+        myPhoto,
+      };
+    return { answered: true, ...this.resultView(day, entry), myPhoto };
+  }
+
+  /** Estrella de orar: rezó la oración del día. El diario se puede volver a guardar */
+  async prayer(
+    slug: string,
+    n: number,
+    userId: string,
+    dto: PrayerDto,
+    preview = false,
+  ) {
+    const { fiesta, day } = await this.openDay(slug, n, preview);
+    await this.assertReachable(fiesta, day, userId, preview);
+    const rules = await this.rules();
+    const journal = dto.journal ?? null;
+    return this.dataSource.transaction(async (m) => {
+      await m.query(
+        `INSERT INTO fiesta_entries ("dayId", "userId") VALUES ($1, $2)
+         ON CONFLICT ("dayId", "userId") DO NOTHING`,
+        [day.id, userId],
+      );
+      const updated = returned<{ id: string }>(
+        await m.query(
+          `UPDATE fiesta_entries
+            SET "prayerDone" = true, "prayerAt" = now(), points = points + $3,
+                journal = COALESCE($4, journal)
+          WHERE "dayId" = $1 AND "userId" = $2 AND "prayerDone" = false
+          RETURNING id`,
+          [day.id, userId, rules.oracion, journal],
+        ),
+      );
+      if (updated.length === 0) {
+        // Ya había rezado: solo actualiza su diario
+        if (dto.journal !== undefined)
+          await m.query(
+            `UPDATE fiesta_entries SET journal = $3 WHERE "dayId" = $1 AND "userId" = $2`,
+            [day.id, userId, journal],
+          );
+        return { prayerDone: true, points: 0, journal };
+      }
+      if (!preview)
+        await this.points.award(
+          {
+            userId,
+            amount: rules.oracion,
+            reason: 'fiesta_oracion',
+            description: `${fiesta.title} · ${day.label} · oración`,
+            refId: updated[0].id,
+          },
+          m,
+        );
+      return { prayerDone: true, points: rules.oracion, journal };
+    });
+  }
+
+  // ── Días especiales (oasis): la foto de cada joven ────────────────────
+
+  private async myDayPhoto(dayId: string, userId: string) {
+    const rows: { id: string; url: string; caption: string | null }[] =
+      await this.dataSource.query(
+        `SELECT id, url, caption FROM fiesta_photos
+          WHERE "dayId" = $1 AND "userId" = $2 AND kind = 'member' AND status <> 'rejected'
+          ORDER BY "createdAt" DESC LIMIT 1`,
+        [dayId, userId],
+      );
+    return rows[0] ?? null;
+  }
+
+  /** Sube (o cambia) su foto del reto del día. Sale al mural de su comunidad */
+  async uploadMyPhoto(
+    slug: string,
+    n: number,
+    userId: string,
+    file: Express.Multer.File | undefined,
+    caption: string | null | undefined,
+    preview = false,
+  ) {
+    const { fiesta, day } = await this.openDay(slug, n, preview);
+    if (!PHOTO_DAY_TYPES.includes(day.dayType))
+      throw new BadRequestException('Este día no tiene reto de foto.');
+    await this.assertReachable(fiesta, day, userId, preview);
+    const user = await this.loadUser(userId);
+    if (!user.comunidad)
+      throw new BadRequestException(
+        'Para subir tu foto, primero elige tu comunidad en tu perfil.',
+      );
+    if (!file) throw new BadRequestException('Elige una foto.');
+    let uploaded: { url: string; publicId: string };
+    try {
+      uploaded = await uploadImageWithPublicId(
+        file,
+        `jmv_ecuador/fiestas/${fiesta.slug}/jovenes`,
+      );
+    } catch (e) {
+      this.logger.error(`Foto del oasis: ${String(e)}`);
+      throw new ServiceUnavailableException(
+        'No se pudo subir la foto. Inténtalo de nuevo en unos minutos.',
+      );
+    }
+    // Una foto por persona y día: la nueva reemplaza a la anterior
+    const old = returned<{ publicId: string | null }>(
+      await this.dataSource.query(
+        `DELETE FROM fiesta_photos WHERE "dayId" = $1 AND "userId" = $2 AND kind = 'member'
+         RETURNING "publicId"`,
+        [day.id, userId],
+      ),
+    );
+    for (const o of old)
+      await deleteImageByPublicId(o.publicId).catch(() => undefined);
+    const photo = await this.photos.save(
+      this.photos.create({
+        day: { id: day.id },
+        comunidad: { id: user.comunidad.id },
+        user: { id: userId },
+        url: uploaded.url,
+        publicId: uploaded.publicId,
+        caption: caption ?? null,
+        status: 'approved',
+        kind: 'member',
+      }),
+    );
+    // Los puntos de la foto se ganan una sola vez por día
+    const rules = await this.rules();
+    const points = await this.dataSource.transaction(async (m) => {
+      await m.query(
+        `INSERT INTO fiesta_entries ("dayId", "userId") VALUES ($1, $2)
+         ON CONFLICT ("dayId", "userId") DO NOTHING`,
+        [day.id, userId],
+      );
+      const updated = returned<{ id: string }>(
+        await m.query(
+          `UPDATE fiesta_entries SET "photoDone" = true, points = points + $3
+            WHERE "dayId" = $1 AND "userId" = $2 AND "photoDone" = false
+          RETURNING id`,
+          [day.id, userId, rules.fotoOasis],
+        ),
+      );
+      if (updated.length === 0) return 0;
+      if (!preview)
+        await this.points.award(
+          {
+            userId,
+            amount: rules.fotoOasis,
+            reason: 'fiesta_foto',
+            description: `${fiesta.title} · ${day.label} · foto`,
+            refId: updated[0].id,
+          },
+          m,
+        );
+      return rules.fotoOasis;
+    });
+    return {
+      photo: { id: photo.id, url: photo.url, caption: photo.caption ?? null },
+      points,
+    };
+  }
+
+  /** Quita su foto del día (los puntos ganados se conservan) */
+  async removeMyPhoto(slug: string, n: number, userId: string) {
+    const fiesta = await this.fiestaBySlug(slug);
+    const day = await this.days.findOne({
+      where: { fiesta: { id: fiesta.id }, dayNumber: n },
+    });
+    if (!day) throw new NotFoundException('Este día no existe.');
+    const rows = returned<{ publicId: string | null }>(
+      await this.dataSource.query(
+        `DELETE FROM fiesta_photos WHERE "dayId" = $1 AND "userId" = $2 AND kind = 'member'
+         RETURNING "publicId"`,
+        [day.id, userId],
+      ),
+    );
+    for (const r of rows)
+      await deleteImageByPublicId(r.publicId).catch(() => undefined);
+    return { deleted: rows.length > 0 };
   }
 
   async purpose(slug: string, n: number, userId: string, preview = false) {
     const { fiesta, day } = await this.openDay(slug, n, preview);
     if (!day.purpose)
       throw new BadRequestException('Este día no tiene propósito.');
+    await this.assertReachable(fiesta, day, userId, preview);
     const rules = await this.rules();
     return this.dataSource.transaction(async (m) => {
       await m.query(
@@ -691,6 +1031,16 @@ export class FiestasService {
       [fiesta.id, userId],
     );
     await this.removeKeepsakeRow(fiesta.id, userId);
+    const photos = returned<{ publicId: string | null }>(
+      await this.dataSource.query(
+        `DELETE FROM fiesta_photos p USING fiesta_days d
+          WHERE d.id = p."dayId" AND d."fiestaId" = $1 AND p."userId" = $2 AND p.kind = 'member'
+         RETURNING p."publicId"`,
+        [fiesta.id, userId],
+      ),
+    );
+    for (const p of photos)
+      await deleteImageByPublicId(p.publicId).catch(() => undefined);
     return { reset: true };
   }
 
@@ -771,7 +1121,9 @@ export class FiestasService {
   ) {
     const fiesta = await this.fiestaBySlug(slug);
     if (!preview && todayEc() < fiesta.feastDate)
-      throw new ForbiddenException('Las fotos de recuerdo se suben el día de la fiesta.');
+      throw new ForbiddenException(
+        'Las fotos de recuerdo se suben el día de la fiesta.',
+      );
     if (!file) throw new BadRequestException('Elige una foto.');
     let uploaded: { url: string; publicId: string };
     try {
@@ -886,7 +1238,7 @@ export class FiestasService {
       reactions: Record<string, number> | null;
     }[] = await this.dataSource.query(
       `SELECT p.id, p.url, p.caption, p."createdAt", d."dayNumber", d.label,
-              c.nombre AS comunidad, p.featured,
+              c.nombre AS comunidad, p.featured, p.kind,
               (SELECT jsonb_object_agg(r.emoji, r.n) FROM (
                  SELECT emoji, COUNT(*)::int AS n FROM fiesta_photo_reactions
                   WHERE "photoId" = p.id GROUP BY emoji) r) AS reactions
@@ -979,7 +1331,7 @@ export class FiestasService {
 
     const [{ n: existing }]: { n: number }[] = await this.dataSource.query(
       `SELECT COUNT(*)::int AS n FROM fiesta_photos
-        WHERE "dayId" = $1 AND "comunidadId" = $2 AND status <> 'rejected'`,
+        WHERE "dayId" = $1 AND "comunidadId" = $2 AND status <> 'rejected' AND kind = 'community'`,
       [day.id, user.comunidad.id],
     );
     if (existing + files.length > MAX_PHOTOS_PER_DAY) {
@@ -1113,7 +1465,11 @@ export class FiestasService {
   }
 
   /** Registra la modalidad de una comunidad o le da permiso para subir fuera del horario */
-  async adminSetCommunity(id: string, comunidadId: string, dto: CommunityModeDto) {
+  async adminSetCommunity(
+    id: string,
+    comunidadId: string,
+    dto: CommunityModeDto,
+  ) {
     const fiesta = await this.fiestas.findOne({ where: { id } });
     if (!fiesta) throw new NotFoundException('No encontramos esta fiesta.');
     const row = await this.modes.findOne({
@@ -1216,6 +1572,8 @@ export class FiestasService {
         slug: dto.slug,
         feastDate: dto.feastDate,
         symbolKind: dto.symbolKind,
+        // Un camino se recorre en orden
+        sequential: dto.symbolKind === 'path',
         published: false,
       }),
     );
@@ -1255,7 +1613,11 @@ export class FiestasService {
         title: '',
         // Cada día gana su propia parte del símbolo
         piece:
-          fiesta.symbolKind === 'layers' ? `capa-${randomUUID().slice(0, 8)}` : 'm',
+          fiesta.symbolKind === 'layers'
+            ? `capa-${randomUUID().slice(0, 8)}`
+            : fiesta.symbolKind === 'path'
+              ? `paso-${randomUUID().slice(0, 8)}`
+              : 'm',
         questions: [],
         published: false,
       }),
@@ -1328,11 +1690,18 @@ export class FiestasService {
           throw new BadRequestException(
             `Marca la respuesta correcta de: "${q.prompt}"`,
           );
+        const type = q.type ?? 'choice';
+        if (type === 'order' && new Set(options).size !== options.length)
+          throw new BadRequestException(
+            `En «${q.prompt}» hay dos elementos iguales para ordenar.`,
+          );
         return {
           id: q.id || randomUUID().slice(0, 8),
+          ...(type !== 'choice' ? { type } : {}),
           prompt: q.prompt.trim(),
           options,
-          correctIndex: q.correctIndex,
+          // En las de ordenar la respuesta es el orden en que se guardan
+          correctIndex: type === 'order' ? 0 : q.correctIndex,
           explanation: q.explanation ?? null,
           ...(q.retired ? { retired: true } : {}),
         };

@@ -35,6 +35,7 @@ import {
   PhotoStatusDto,
   PhotosQueryDto,
   PhotoUploadDto,
+  PrayerDto,
   ReactDto,
   UpdateDayDto,
   UpdateFiestaDto,
@@ -172,6 +173,51 @@ export class FiestasController {
     @GetUser() user: User,
   ) {
     return this.fiestas.purpose(slug, n, user.id!, isAdmin(user));
+  }
+
+  /** Camino: estrella de orar (y su diario privado) */
+  @Post(':slug/days/:n/prayer')
+  @Auth(...MEMBER)
+  prayer(
+    @Param('slug') slug: string,
+    @Param('n', ParseIntPipe) n: number,
+    @GetUser() user: User,
+    @Body() dto: PrayerDto,
+  ) {
+    return this.fiestas.prayer(slug, n, user.id!, dto, isAdmin(user));
+  }
+
+  /** Camino: la foto de cada joven en un día especial (oasis o meta) */
+  @Post(':slug/days/:n/my-photo')
+  @Auth(...MEMBER)
+  @UseGuards(RealIpThrottlerGuard)
+  @Throttle({ default: { limit: 6, ttl: 60_000 } })
+  @UseInterceptors(FileInterceptor('photo', multerConfig))
+  uploadMyPhoto(
+    @Param('slug') slug: string,
+    @Param('n', ParseIntPipe) n: number,
+    @GetUser() user: User,
+    @Body() dto: PhotoUploadDto,
+    @UploadedFile() file?: Express.Multer.File,
+  ) {
+    return this.fiestas.uploadMyPhoto(
+      slug,
+      n,
+      user.id!,
+      file,
+      dto.caption,
+      isAdmin(user),
+    );
+  }
+
+  @Delete(':slug/days/:n/my-photo')
+  @Auth(...MEMBER)
+  removeMyPhoto(
+    @Param('slug') slug: string,
+    @Param('n', ParseIntPipe) n: number,
+    @GetUser() user: User,
+  ) {
+    return this.fiestas.removeMyPhoto(slug, n, user.id!);
   }
 
   @Get(':slug/my-reactions')

@@ -19,11 +19,15 @@ import {
   ValidateNested,
 } from 'class-validator';
 import {
+  DAY_TYPES,
   FIESTA_MODES,
   PHOTO_STATUS,
+  QUESTION_TYPES,
   REACTIONS,
   SYMBOL_KINDS,
+  type DayType,
   type FiestaMode,
+  type QuestionType,
   type PhotoStatus,
   type Reaction,
   type SymbolKind,
@@ -33,12 +37,13 @@ const trimOrNull = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.trim() || null : value;
 
 export class AnswersDto {
+  /**
+   * Una respuesta por pregunta: el índice elegido (0-9) o, en las de ordenar,
+   * los textos en el orden elegido. El servicio revisa cada una según su tipo.
+   */
   @IsArray()
   @ArrayMaxSize(20)
-  @IsInt({ each: true })
-  @Min(0, { each: true })
-  @Max(9, { each: true })
-  answers!: number[];
+  answers!: (number | string[])[];
 
   /** Las preguntas que se respondieron (cuando el día las sortea de un banco) */
   @IsOptional()
@@ -47,6 +52,15 @@ export class AnswersDto {
   @IsString({ each: true })
   @MaxLength(40, { each: true })
   questionIds?: string[];
+}
+
+/** Estrella de orar: marca que rezó y, si quiere, guarda su diario (privado) */
+export class PrayerDto {
+  @IsOptional()
+  @IsString()
+  @MaxLength(4000)
+  @Transform(trimOrNull)
+  journal?: string | null;
 }
 
 export class ModeDto {
@@ -152,6 +166,16 @@ export class UpdateFiestaDto {
   @MaxLength(40)
   @Transform(trimOrNull)
   piecesWord?: string | null;
+
+  /** Recorrer los días en orden */
+  @IsOptional()
+  @IsBoolean()
+  sequential?: boolean;
+
+  /** Abrir todos los días ya, sin esperar su fecha */
+  @IsOptional()
+  @IsBoolean()
+  openAll?: boolean;
 }
 
 export class CreateFiestaDto {
@@ -162,7 +186,8 @@ export class CreateFiestaDto {
 
   /** Va en la dirección: /fiestas/adviento */
   @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/, {
-    message: 'La dirección solo lleva minúsculas sin tildes, números y guiones.',
+    message:
+      'La dirección solo lleva minúsculas sin tildes, números y guiones.',
   })
   @MinLength(3)
   @MaxLength(60)
@@ -190,6 +215,10 @@ export class QuestionDto {
   @IsString()
   @MaxLength(40)
   id?: string;
+
+  @IsOptional()
+  @IsIn(QUESTION_TYPES)
+  type?: QuestionType;
 
   @IsString()
   @MinLength(3)
@@ -282,6 +311,44 @@ export class UpdateDayDto {
   @ValidateNested({ each: true })
   @Type(() => QuestionDto)
   questions?: QuestionDto[];
+
+  @IsOptional()
+  @IsBoolean()
+  openNow?: boolean;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(20)
+  @Transform(trimOrNull)
+  stage?: string | null;
+
+  @IsOptional()
+  @IsIn(DAY_TYPES)
+  dayType?: DayType;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(600)
+  @Transform(trimOrNull)
+  journalPrompt?: string | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(400)
+  @Transform(trimOrNull)
+  teaser?: string | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(16)
+  @Transform(trimOrNull)
+  pieceIcon?: string | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(600)
+  @Transform(trimOrNull)
+  photoChallenge?: string | null;
 
   /** Cuántas le tocan a cada persona (sorteadas); null = todas */
   @IsOptional()
