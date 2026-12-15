@@ -460,8 +460,9 @@ export class FiestasService {
   // ── Público ───────────────────────────────────────────────────────────
 
   /**
-   * Todas las dinámicas publicadas (página /dinamicas): fechas, cuántos días y cuánta
-   * gente participó. La web las ordena en «en curso», «próximas» y «ya vividas».
+   * Todas las dinámicas (página /dinamicas): fechas, cuántos días y cuánta gente participó.
+   * También las ocultas, para anunciarlas («Próximamente») o mostrarlas como cerradas;
+   * de esas no se envía la presentación. La web las ordena en «en curso», «próximas» y «ya vividas».
    */
   async listPublic() {
     const rows: {
@@ -474,6 +475,7 @@ export class FiestasService {
       symbolName: string | null;
       symbolImage: string | null;
       recapPublic: boolean;
+      published: boolean;
       startDate: string | null;
       endDate: string | null;
       dayCount: number;
@@ -481,7 +483,7 @@ export class FiestasService {
       comunidades: number;
     }[] = await this.dataSource.query(
       `SELECT f.slug, f.title, f.subtitle, f.intro, f."feastDate"::text AS "feastDate",
-              f."symbolKind", f."symbolName", f."symbolImage", f."recapPublic",
+              f."symbolKind", f."symbolName", f."symbolImage", f."recapPublic", f.published,
               (SELECT MIN(d.date)::text FROM fiesta_days d WHERE d."fiestaId" = f.id) AS "startDate",
               (SELECT MAX(d.date)::text FROM fiesta_days d WHERE d."fiestaId" = f.id) AS "endDate",
               (SELECT COUNT(*)::int FROM fiesta_days d WHERE d."fiestaId" = f.id) AS "dayCount",
@@ -492,10 +494,12 @@ export class FiestasService {
                  JOIN fiesta_days d ON d.id = e."dayId" JOIN "user" u ON u.id = e."userId"
                 WHERE d."fiestaId" = f.id AND u.role <> 'admin') AS comunidades
          FROM fiestas f
-        WHERE f.published = true
         ORDER BY f."feastDate" DESC`,
     );
-    return { today: todayEc(), fiestas: rows };
+    return {
+      today: todayEc(),
+      fiestas: rows.map((r) => (r.published ? r : { ...r, intro: null })),
+    };
   }
 
   /** Portada de la fiesta: días con su estado (sin el contenido de los que no empiezan) */
