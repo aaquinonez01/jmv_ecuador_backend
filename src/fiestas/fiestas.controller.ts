@@ -50,6 +50,12 @@ const isAdmin = (u: User) => u.role === (ValidRoles.ADMIN as string);
 export class FiestasController {
   constructor(private readonly fiestas: FiestasService) {}
 
+  /** Todas las dinámicas publicadas (página /dinamicas) */
+  @Get()
+  list() {
+    return this.fiestas.listPublic();
+  }
+
   @Get(':slug')
   get(@Param('slug') slug: string) {
     return this.fiestas.getPublic(slug);

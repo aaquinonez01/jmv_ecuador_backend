@@ -459,6 +459,45 @@ export class FiestasService {
 
   // ── Público ───────────────────────────────────────────────────────────
 
+  /**
+   * Todas las dinámicas publicadas (página /dinamicas): fechas, cuántos días y cuánta
+   * gente participó. La web las ordena en «en curso», «próximas» y «ya vividas».
+   */
+  async listPublic() {
+    const rows: {
+      slug: string;
+      title: string;
+      subtitle: string | null;
+      intro: string | null;
+      feastDate: string;
+      symbolKind: string;
+      symbolName: string | null;
+      symbolImage: string | null;
+      recapPublic: boolean;
+      startDate: string | null;
+      endDate: string | null;
+      dayCount: number;
+      participants: number;
+      comunidades: number;
+    }[] = await this.dataSource.query(
+      `SELECT f.slug, f.title, f.subtitle, f.intro, f."feastDate"::text AS "feastDate",
+              f."symbolKind", f."symbolName", f."symbolImage", f."recapPublic",
+              (SELECT MIN(d.date)::text FROM fiesta_days d WHERE d."fiestaId" = f.id) AS "startDate",
+              (SELECT MAX(d.date)::text FROM fiesta_days d WHERE d."fiestaId" = f.id) AS "endDate",
+              (SELECT COUNT(*)::int FROM fiesta_days d WHERE d."fiestaId" = f.id) AS "dayCount",
+              (SELECT COUNT(DISTINCT e."userId")::int FROM fiesta_entries e
+                 JOIN fiesta_days d ON d.id = e."dayId" JOIN "user" u ON u.id = e."userId"
+                WHERE d."fiestaId" = f.id AND u.role <> 'admin') AS participants,
+              (SELECT COUNT(DISTINCT u."comunidadId")::int FROM fiesta_entries e
+                 JOIN fiesta_days d ON d.id = e."dayId" JOIN "user" u ON u.id = e."userId"
+                WHERE d."fiestaId" = f.id AND u.role <> 'admin') AS comunidades
+         FROM fiestas f
+        WHERE f.published = true
+        ORDER BY f."feastDate" DESC`,
+    );
+    return { today: todayEc(), fiestas: rows };
+  }
+
   /** Portada de la fiesta: días con su estado (sin el contenido de los que no empiezan) */
   async getPublic(slug: string) {
     const fiesta = await this.fiestaBySlug(slug);
