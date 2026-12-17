@@ -385,6 +385,19 @@ export class PhotoFeaturedDto {
   featured!: boolean;
 }
 
+/** Navidad: el regalo para el Niño (uno de la lista o escrito por la persona) */
+export class GiftDto {
+  @IsOptional()
+  @IsString()
+  @MaxLength(40)
+  presetId?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(120)
+  text?: string;
+}
+
 export class PhotosQueryDto {
   @IsOptional()
   @IsIn(PHOTO_STATUS)

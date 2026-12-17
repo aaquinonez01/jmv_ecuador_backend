@@ -33,6 +33,7 @@ import {
   ModeDto,
   PhotoFeaturedDto,
   PhotoStatusDto,
+  GiftDto,
   PhotosQueryDto,
   PhotoUploadDto,
   PrayerDto,
@@ -84,6 +85,30 @@ export class FiestasController {
   @Throttle({ default: { limit: 10, ttl: 60_000 } })
   consecrate(@Param('slug') slug: string, @GetUser() user: User) {
     return this.fiestas.consecrate(slug, user.id!, isAdmin(user));
+  }
+
+  /** Navidad: el cielo de Belén (regalos publicados) y la lista de regalos */
+  @Get(':slug/regalos')
+  gifts(@Param('slug') slug: string) {
+    return this.fiestas.gifts(slug);
+  }
+
+  @Get(':slug/regalo')
+  @Auth(...MEMBER)
+  myGift(@Param('slug') slug: string, @GetUser() user: User) {
+    return this.fiestas.myGift(slug, user.id!);
+  }
+
+  @Post(':slug/regalo')
+  @Auth(...MEMBER)
+  @UseGuards(RealIpThrottlerGuard)
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
+  giveGift(
+    @Param('slug') slug: string,
+    @GetUser() user: User,
+    @Body() dto: GiftDto,
+  ) {
+    return this.fiestas.giveGift(slug, user.id!, dto, isAdmin(user));
   }
 
   /** Las fotos de recuerdo de todos (día de la fiesta) */
@@ -404,5 +429,23 @@ export class FiestasAdminController {
     @Query() q: PhotosQueryDto,
   ) {
     return this.fiestas.adminPhotos(id, q.status);
+  }
+
+  /** Navidad: regalos para el Niño (los escritos esperan aprobación) */
+  @Get(':id/regalos')
+  adminGifts(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Query() q: PhotosQueryDto,
+  ) {
+    return this.fiestas.adminGifts(id, q.status);
+  }
+
+  @Patch(':id/regalos/:userId')
+  giftStatus(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Param('userId', ParseUUIDPipe) userId: string,
+    @Body() dto: PhotoStatusDto,
+  ) {
+    return this.fiestas.adminSetGiftStatus(id, userId, dto.status);
   }
 }

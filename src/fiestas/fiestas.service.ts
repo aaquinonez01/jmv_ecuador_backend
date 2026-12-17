@@ -21,6 +21,7 @@ import {
   CommunityModeDto,
   CreateDayDto,
   CreateFiestaDto,
+  GiftDto,
   LeadsQueryDto,
   PrayerDto,
   UpdateDayDto,
@@ -53,7 +54,27 @@ const DEFAULT_RULES = {
   fiesta_oracion: 5,
   fiesta_foto_oasis: 15,
   fiesta_oasis_multiplicador: 2,
+  fiesta_regalo: 10,
 };
+
+/**
+ * Navidad: regalos para el Niño que se eligen de una lista (se publican al instante).
+ * Lo que alguien escribe con sus palabras espera la aprobación de un administrador.
+ */
+export const GIFT_PRESETS = [
+  { id: 'solo', emoji: '🤝', text: 'Visitar a alguien que está solo' },
+  { id: 'escuchar', emoji: '👂', text: 'Escuchar más a mi familia' },
+  { id: 'compartir', emoji: '🍞', text: 'Compartir lo que tengo con quien lo necesita' },
+  { id: 'perdonar', emoji: '🕊️', text: 'Perdonar a alguien' },
+  { id: 'rezar', emoji: '🙏', text: 'Rezar unos minutos cada día' },
+  { id: 'celular', emoji: '📵', text: 'Menos celular y más tiempo con los míos' },
+  { id: 'casa', emoji: '🏠', text: 'Ayudar en casa sin que me lo pidan' },
+  { id: 'abuelos', emoji: '👵', text: 'Pasar más tiempo con mis abuelos' },
+  { id: 'servir', emoji: '⛪', text: 'Servir en mi parroquia o en mi comunidad JMV' },
+  { id: 'carino', emoji: '💛', text: 'Tratar con cariño a quien me cuesta' },
+  { id: 'estudios', emoji: '📚', text: 'Ayudar a alguien con sus estudios' },
+  { id: 'casacomun', emoji: '🌱', text: 'Cuidar la creación y no desperdiciar' },
+] as const;
 
 /** Días que valen más (oasis de los domingos y la meta) */
 const BIG_DAYS = ['oasis', 'meta'];
@@ -194,6 +215,7 @@ export class FiestasService {
       recuerdo: values.fiesta_recuerdo ?? DEFAULT_RULES.fiesta_recuerdo,
       oracion: values.fiesta_oracion ?? DEFAULT_RULES.fiesta_oracion,
       fotoOasis: values.fiesta_foto_oasis ?? DEFAULT_RULES.fiesta_foto_oasis,
+      regalo: values.fiesta_regalo ?? DEFAULT_RULES.fiesta_regalo,
       oasisMult: Math.max(
         1,
         values.fiesta_oasis_multiplicador ??
@@ -1257,6 +1279,125 @@ export class FiestasService {
       [fiesta.id, userId],
     );
     return { done: true, sky: await this.sky(slug) };
+  }
+
+  // ── Navidad: el regalo para el Niño y el cielo de Belén ──────────────
+
+  /**
+   * El cielo de Belén: una estrella por cada regalo publicado (los de la lista y los
+   * escritos que ya aprobó un administrador). Es público. Los administradores no cuentan.
+   */
+  async gifts(slug: string) {
+    const fiesta = await this.fiestaBySlug(slug);
+    const rows: {
+      userId: string;
+      presetId: string | null;
+      text: string;
+      fullName: string | null;
+      displayName: string | null;
+      comunidad: string | null;
+    }[] = await this.dataSource.query(
+      `SELECT g."userId", g."presetId", g.text, u."fullName", u."displayName", c.nombre AS comunidad
+         FROM fiesta_gifts g
+         JOIN "user" u ON u.id = g."userId"
+         LEFT JOIN comunidades c ON c.id = u."comunidadId"
+        WHERE g."fiestaId" = $1 AND g.status = 'approved' AND u.role <> 'admin'
+        ORDER BY g."createdAt"
+        LIMIT 800`,
+      [fiesta.id],
+    );
+    return {
+      open: todayEc() >= fiesta.feastDate,
+      presets: GIFT_PRESETS,
+      stars: rows.map((r) => ({
+        id: r.userId,
+        name: shortName(r.fullName, r.displayName),
+        comunidad: r.comunidad,
+        text: r.text,
+        emoji: GIFT_PRESETS.find((p) => p.id === r.presetId)?.emoji ?? '🎁',
+      })),
+    };
+  }
+
+  async myGift(slug: string, userId: string) {
+    const fiesta = await this.fiestaBySlug(slug);
+    const rows: { presetId: string | null; text: string; status: string }[] =
+      await this.dataSource.query(
+        `SELECT "presetId", text, status FROM fiesta_gifts WHERE "fiestaId" = $1 AND "userId" = $2`,
+        [fiesta.id, userId],
+      );
+    return { gift: rows[0] ?? null };
+  }
+
+  /** Deja (o cambia) su regalo. Abre el día de la fiesta; los administradores, antes */
+  async giveGift(slug: string, userId: string, dto: GiftDto, preview = false) {
+    const fiesta = await this.fiestaBySlug(slug);
+    if (!preview && todayEc() < fiesta.feastDate)
+      throw new ForbiddenException('Los regalos se dejan el día de Navidad.');
+    const preset = dto.presetId
+      ? GIFT_PRESETS.find((p) => p.id === dto.presetId)
+      : undefined;
+    if (dto.presetId && !preset)
+      throw new BadRequestException('Elige un regalo de la lista.');
+    const text = preset
+      ? preset.text
+      : (dto.text ?? '').replace(/\s+/g, ' ').trim();
+    if (text.length < 3)
+      throw new BadRequestException('Escribe tu regalo para el Niño.');
+    const status = preset ? 'approved' : 'pending';
+
+    const old: { points: number }[] = await this.dataSource.query(
+      `SELECT points FROM fiesta_gifts WHERE "fiestaId" = $1 AND "userId" = $2`,
+      [fiesta.id, userId],
+    );
+    // Los puntos se dan una sola vez; cambiar el regalo los conserva
+    let points = old[0]?.points ?? 0;
+    let awarded = 0;
+    if (points === 0 && !preview) {
+      const rules = await this.rules();
+      awarded = await this.points.award({
+        userId,
+        amount: rules.regalo,
+        reason: 'fiesta',
+        description: `${fiesta.title} · Regalo para el Niño`,
+      });
+      points = awarded;
+    }
+    await this.dataSource.query(
+      `INSERT INTO fiesta_gifts ("fiestaId", "userId", "presetId", text, status, points)
+       VALUES ($1, $2, $3, $4, $5, $6)
+       ON CONFLICT ("fiestaId", "userId") DO UPDATE
+         SET "presetId" = EXCLUDED."presetId", text = EXCLUDED.text,
+             status = EXCLUDED.status, points = EXCLUDED.points, "updatedAt" = now()`,
+      [fiesta.id, userId, preset?.id ?? null, text, status, points],
+    );
+    return { gift: { presetId: preset?.id ?? null, text, status }, points: awarded };
+  }
+
+  /** Admin: los regalos de una fiesta (por defecto, los que esperan aprobación) */
+  async adminGifts(id: string, status?: PhotoStatus) {
+    const rows: unknown[] = await this.dataSource.query(
+      `SELECT g."userId", g."presetId", g.text, g.status, g."createdAt",
+              u."fullName", u.email, c.nombre AS comunidad
+         FROM fiesta_gifts g
+         JOIN "user" u ON u.id = g."userId"
+         LEFT JOIN comunidades c ON c.id = u."comunidadId"
+        WHERE g."fiestaId" = $1 AND ($2::text IS NULL OR g.status = $2)
+        ORDER BY g."createdAt" DESC
+        LIMIT 500`,
+      [id, status ?? null],
+    );
+    return rows;
+  }
+
+  async adminSetGiftStatus(id: string, userId: string, status: PhotoStatus) {
+    const rows: unknown[] = await this.dataSource.query(
+      `UPDATE fiesta_gifts SET status = $3, "updatedAt" = now()
+        WHERE "fiestaId" = $1 AND "userId" = $2 RETURNING 1`,
+      [id, userId, status],
+    );
+    if (!rows.length) throw new NotFoundException('No encontramos ese regalo.');
+    return { ok: true };
   }
 
   // ── Mural ─────────────────────────────────────────────────────────────
