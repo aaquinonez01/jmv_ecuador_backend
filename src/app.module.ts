@@ -31,6 +31,7 @@ import { PushModule } from './push/push.module';
 import { FriendsModule } from './friends/friends.module';
 import { GameModule } from './game/game.module';
 import { FiestasModule } from './fiestas/fiestas.module';
+import { LessonsModule } from './lessons/lessons.module';
 @Module({
   imports: [
     ConfigModule.forRoot(),
@@ -91,6 +92,7 @@ import { FiestasModule } from './fiestas/fiestas.module';
     FriendsModule,
     GameModule,
     FiestasModule,
+    LessonsModule,
   ],
   controllers: [],
   providers: [],
