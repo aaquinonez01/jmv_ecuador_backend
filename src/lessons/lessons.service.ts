@@ -6,23 +6,28 @@ import {
 import { DataSource } from 'typeorm';
 import { PointsService } from 'src/points/points.service';
 import { CompleteLessonDto } from './dto/lesson.dto';
-import { DEFAULT_LESSON_POINTS, LESSONS } from './lessons.catalog';
+import { LessonsCatalogService } from './lessons.catalog.service';
+
+const DEFAULT_LESSON_POINTS = 20;
 
 @Injectable()
 export class LessonsService {
   constructor(
     private readonly dataSource: DataSource,
     private readonly points: PointsService,
+    private readonly catalog: LessonsCatalogService,
   ) {}
 
-  private lesson(slug: string) {
-    const l = LESSONS[slug];
-    if (!l) throw new NotFoundException('No encontramos esa formación.');
+  /** La formación del catálogo; `publicada`: exige que esté publicada (para completarla) */
+  private async lesson(slug: string, publicada = false) {
+    const l = await this.catalog.lesson(slug);
+    if (!l || (publicada && l.status !== 'publicada'))
+      throw new NotFoundException('No encontramos esa formación.');
     return l;
   }
 
   async mine(slug: string, userId: string) {
-    this.lesson(slug);
+    await this.lesson(slug);
     const [row]: { score: number; total: number; points: number }[] =
       await this.dataSource.query(
         `SELECT score, total, points FROM lesson_progress WHERE slug = $1 AND "userId" = $2`,
@@ -37,7 +42,7 @@ export class LessonsService {
 
   /** La termina: guarda su mejor puntaje y da los puntos una sola vez */
   async complete(slug: string, userId: string, dto: CompleteLessonDto) {
-    const lesson = this.lesson(slug);
+    const lesson = await this.lesson(slug, true);
     if (dto.score > dto.total)
       throw new BadRequestException('Puntaje no válido.');
     const [old]: { points: number; score: number }[] =
@@ -50,7 +55,10 @@ export class LessonsService {
       const values = await this.points.ruleValues();
       awarded = await this.points.award({
         userId,
-        amount: values.formacion_interactiva ?? DEFAULT_LESSON_POINTS,
+        amount:
+          lesson.points ??
+          values.formacion_interactiva ??
+          DEFAULT_LESSON_POINTS,
         reason: 'training',
         description: `Formación: ${lesson.title}`,
       });
@@ -70,7 +78,7 @@ export class LessonsService {
 
   /** Admin: cuántos la completaron, por comunidad, y la lista */
   async stats(slug: string) {
-    const lesson = this.lesson(slug);
+    const lesson = await this.lesson(slug);
     const comunidades: { comunidad: string | null; n: number }[] =
       await this.dataSource.query(
         `SELECT c.nombre AS comunidad, COUNT(*)::int AS n
@@ -101,10 +109,11 @@ export class LessonsService {
     };
   }
 
-  list() {
-    return Object.entries(LESSONS).map(([slug, l]) => ({
-      slug,
-      title: l.title,
-    }));
+  /** Admin: las formaciones para elegir en las estadísticas */
+  async list() {
+    const { lessons } = await this.catalog.adminCatalog();
+    return lessons
+      .filter((l) => l.status === 'publicada')
+      .map((l) => ({ slug: l.slug, title: l.title }));
   }
 }
