@@ -9,7 +9,7 @@ ALTER TABLE "calendar_dates" ADD COLUMN IF NOT EXISTS "learnMoreLabel" varchar(1
 UPDATE "calendar_dates" SET
   "curiosities" = COALESCE("curiosities", $c$La palabra griega es «Theotokos» y significa «la que dio a luz a Dios». La proclamó el Concilio de Éfeso en el año 431.
 
-Decir «Madre de Dios» no significa que María exista antes que Dios: significa que el niño que ella dio a luz es una sola persona, verdadero Dios y verdadero hombre.
+«Madre de Dios» no quiere decir que María exista antes que Dios: su Hijo es una sola persona, Dios y hombre.
 
 Es la fiesta mariana más antigua y cae justo en la octava de Navidad: ocho días después del nacimiento de Jesús.
 
@@ -28,7 +28,7 @@ UPDATE "calendar_dates" SET
 
 En 1848, en plena revolución, se puso entre los soldados y un herido para protegerlo, sin preguntar de qué bando era.
 
-Fue la «maestra» de Federico Ozanam y sus amigos: les dio direcciones de familias pobres y les enseñó a visitarlas con respeto.
+Fue la «maestra» de Ozanam y sus amigos: les enseñó a visitar a los pobres con respeto.
 
 Miles de personas, ricos y pobres, acompañaron su entierro.$c$),
   "milestones" = COALESCE("milestones", $m$1786 | Nace en Confort, Francia
@@ -76,7 +76,7 @@ Todo nació de un sueño muy concreto: que la gente pobre del campo no se quedar
 UPDATE "calendar_dates" SET
   "curiosities" = COALESCE("curiosities", $c$Federico Ozanam tenía solo 20 años: todo empezó con un grupo de universitarios.
 
-La chispa fue una pregunta incómoda en un debate: «Ustedes los cristianos hablan mucho, pero ¿qué hacen por los pobres?».
+Todo empezó con una pregunta incómoda: «¿Qué hacen ustedes los cristianos por los pobres?».
 
 Al principio se llamaba «Conferencia de Caridad»; después se puso bajo el patrocinio de San Vicente de Paúl.
 
@@ -310,7 +310,7 @@ Hoy | Miles de Hijas de la Caridad en el mundo; en Ecuador nos acompañan como a
 UPDATE "calendar_dates" SET
   "curiosities" = COALESCE("curiosities", $c$La Medalla ya decía «Oh María sin pecado concebida» veinticuatro años antes de que se proclamara el dogma.
 
-Pío IX aprobó nuestra asociación en 1847 bajo el título de la Inmaculada: sus primeros miembros se llamaban Hijas e Hijos de María Inmaculada.
+En 1847, Pío IX aprobó nuestra asociación bajo el título de la Inmaculada.
 
 Del 27 de noviembre al 8 de diciembre muchos grupos de JMV hacen o renuevan su consagración a María.$c$),
   "milestones" = COALESCE("milestones", $m$1830 | La Medalla: «Oh María sin pecado concebida»
