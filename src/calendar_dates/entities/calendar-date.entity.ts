@@ -73,6 +73,10 @@ export class CalendarDate {
   @Column({ type: 'text', nullable: true })
   curiosities?: string | null;
 
+  // La historia como conversación: «Vale: …», «Mati: …», «Quiz: pregunta | *correcta | otra»
+  @Column({ type: 'text', nullable: true })
+  dialogue?: string | null;
+
   // Momentos importantes: una línea por momento, «1968 | Lo que pasó»
   @Column({ type: 'text', nullable: true })
   milestones?: string | null;

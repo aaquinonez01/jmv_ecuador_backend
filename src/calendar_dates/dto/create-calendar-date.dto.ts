@@ -138,6 +138,12 @@ export class CreateCalendarDateDto {
   @IsOptional()
   @Transform(optionalText)
   @IsString()
+  @maxLength('La conversación', 8000)
+  dialogue?: string | null;
+
+  @IsOptional()
+  @Transform(optionalText)
+  @IsString()
   @maxLength('Los momentos importantes', 4000)
   milestones?: string | null;
 
