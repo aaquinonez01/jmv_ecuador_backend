@@ -69,6 +69,21 @@ export class CalendarDate {
   @Column({ type: 'text', nullable: true })
   challenge?: string | null;
 
+  // «¿Sabías que…?»: una curiosidad por párrafo (separadas por línea en blanco)
+  @Column({ type: 'text', nullable: true })
+  curiosities?: string | null;
+
+  // Momentos importantes: una línea por momento, «1968 | Lo que pasó»
+  @Column({ type: 'text', nullable: true })
+  milestones?: string | null;
+
+  // «¿Quieres saber más?»: ruta interna (/formacion/...) y texto del botón
+  @Column({ type: 'varchar', length: 300, nullable: true })
+  learnMoreUrl?: string | null;
+
+  @Column({ type: 'varchar', length: 120, nullable: true })
+  learnMoreLabel?: string | null;
+
   @Column({ type: 'text', nullable: true })
   imageUrl?: string | null;
 

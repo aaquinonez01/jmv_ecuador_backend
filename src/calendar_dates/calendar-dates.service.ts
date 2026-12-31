@@ -32,6 +32,10 @@ const OPTIONAL_TEXT_FIELDS = [
   'quoteAuthor',
   'challenge',
   'source',
+  'curiosities',
+  'milestones',
+  'learnMoreUrl',
+  'learnMoreLabel',
 ] as const;
 
 @Injectable()
@@ -85,6 +89,10 @@ export class CalendarDatesService implements OnApplicationBootstrap {
       quote: item.quote ?? null,
       quoteAuthor: item.quoteAuthor ?? null,
       challenge: item.challenge ?? null,
+      curiosities: item.curiosities ?? null,
+      milestones: item.milestones ?? null,
+      learnMoreUrl: item.learnMoreUrl ?? null,
+      learnMoreLabel: item.learnMoreLabel ?? null,
       imageUrl: item.imageUrl ?? null,
       source: item.source ?? null,
       verified: item.verified,
@@ -183,6 +191,10 @@ export class CalendarDatesService implements OnApplicationBootstrap {
         quote: dto.quote ?? null,
         quoteAuthor: dto.quoteAuthor ?? null,
         challenge: dto.challenge ?? null,
+        curiosities: dto.curiosities ?? null,
+        milestones: dto.milestones ?? null,
+        learnMoreUrl: dto.learnMoreUrl ?? null,
+        learnMoreLabel: dto.learnMoreLabel ?? null,
         imageUrl: uploaded?.url ?? dto.imageUrl ?? null,
         imagePublicId: uploaded?.publicId ?? null,
         source: dto.source ?? null,

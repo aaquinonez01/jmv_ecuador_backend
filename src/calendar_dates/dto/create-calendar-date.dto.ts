@@ -129,6 +129,34 @@ export class CreateCalendarDateDto {
   @maxLength('El reto', 600)
   challenge?: string | null;
 
+  @IsOptional()
+  @Transform(optionalText)
+  @IsString()
+  @maxLength('Los «¿Sabías que…?»', 4000)
+  curiosities?: string | null;
+
+  @IsOptional()
+  @Transform(optionalText)
+  @IsString()
+  @maxLength('Los momentos importantes', 4000)
+  milestones?: string | null;
+
+  // Ruta interna (/formacion/...) o URL https
+  @IsOptional()
+  @Transform(optionalText)
+  @IsString()
+  @maxLength('El enlace de «saber más»', 300)
+  @Matches(/^(\/[^\s]*|https:\/\/\S+)$/, {
+    message: 'El enlace de «saber más» debe ser una ruta /... o una URL https',
+  })
+  learnMoreUrl?: string | null;
+
+  @IsOptional()
+  @Transform(optionalText)
+  @IsString()
+  @maxLength('El texto del botón «saber más»', 120)
+  learnMoreLabel?: string | null;
+
   // Ruta local (/images/...) o URL https; si se sube "image", esta se ignora
   @IsOptional()
   @Transform(optionalText)
