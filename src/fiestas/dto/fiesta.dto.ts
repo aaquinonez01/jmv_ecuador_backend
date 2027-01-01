@@ -350,6 +350,24 @@ export class UpdateDayDto {
   @Transform(trimOrNull)
   photoChallenge?: string | null;
 
+  @IsOptional()
+  @IsString()
+  @MaxLength(8000)
+  @Transform(trimOrNull)
+  dialogue?: string | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(1200)
+  @Transform(trimOrNull)
+  pillars?: string | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(30)
+  @Transform(trimOrNull)
+  gesture?: string | null;
+
   /** Cuántas le tocan a cada persona (sorteadas); null = todas */
   @IsOptional()
   @IsInt()

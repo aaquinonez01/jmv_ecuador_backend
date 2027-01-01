@@ -253,6 +253,18 @@ export class FiestaDay {
   @Column({ type: 'text', nullable: true })
   photoChallenge?: string | null;
 
+  /** Camino: la historia del día contada por Vale y Mati (líneas «Vale: …», «Mati: …», «Quiz: p | a | *b | c») */
+  @Column({ type: 'text', nullable: true })
+  dialogue?: string | null;
+
+  /** Camino: los tres sellos (líneas «Escritura: …», «Magisterio: …», «Tradición: …») */
+  @Column({ type: 'text', nullable: true })
+  pillars?: string | null;
+
+  /** Camino: el gesto interactivo del día (id de la escena: ramos, lavatorio, cruz…) */
+  @Column({ type: 'varchar', length: 30, nullable: true })
+  gesture?: string | null;
+
   @UpdateDateColumn()
   updatedAt!: Date;
 }

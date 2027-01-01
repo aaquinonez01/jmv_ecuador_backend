@@ -601,6 +601,9 @@ export class FiestasService {
       journalPrompt: day.journalPrompt ?? null,
       teaser: day.teaser ?? null,
       photoChallenge: day.photoChallenge ?? null,
+      dialogue: day.dialogue ?? null,
+      pillars: day.pillars ?? null,
+      gesture: day.gesture ?? null,
       photoDay: PHOTO_DAY_TYPES.includes(day.dayType),
       questions: this.drawQuestions(day).map((q) => ({
         id: q.id,
